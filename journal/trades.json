@@ -9,7 +9,7 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "7df297ff5fd88e5dd07ebcc6627ccd9e0dc0848ee3bfa0ef591235e441378e51",
+    "ledger_sha": "2872cb9d310d95f75b5ee60f814d60f3b81f3b79a452fa295b9c4a539ac89baa",
     "entries_from_ledger": 86,
     "entries_manual": 0,
     "entries_carried": 10,
@@ -25,7 +25,7 @@
       "closed": 50,
       "wins": 23,
       "realized_pnl": -576.11,
-      "unrealized_pnl": -14.8,
+      "unrealized_pnl": -16.85,
       "equity": null
     },
     "infinity_1k": {
@@ -37,12 +37,12 @@
       "closed": 2,
       "wins": 0,
       "realized_pnl": -16.04,
-      "unrealized_pnl": 7.86,
+      "unrealized_pnl": 10.8,
       "equity": 983.96
     }
   },
   "learning": {
-    "generated_at": "2026-12-04T14:30:43Z",
+    "generated_at": "2026-12-04T15:31:54Z",
     "window_days": 120,
     "closed_learnable": 44,
     "setups": [
@@ -386,9 +386,9 @@
     "symbol": "SPY",
     "since": "2026-10-16",
     "start": 763.25,
-    "last": 733.33,
+    "last": 730.47,
     "as_of": "2026-12-04",
-    "return_pct": -3.92,
+    "return_pct": -4.29,
     "series": [
       [
         "2026-10-16",
@@ -528,7 +528,7 @@
       ],
       [
         "2026-12-04",
-        733.33
+        730.47
       ]
     ]
   },
@@ -1859,7 +1859,7 @@
         "multiplier": null,
         "sec_type": null,
         "submitted_at": "2026-11-06T15:02:49.425510+00:00",
-        "updated_at": "2026-11-16T14:48:10.034529+00:00"
+        "updated_at": "2026-12-04T15:25:13.034150+00:00"
       },
       "symbol": "XLP",
       "asset_class": "equity",
@@ -1906,12 +1906,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-06T15:03:34.148260+00:00",
       "live": {
-        "price": 92.66,
+        "price": 93.64,
         "kind": "stock",
-        "pnl": 7.86,
-        "pnl_pct": 69.7,
-        "r": 0.697,
-        "at": "2026-12-04T14:30:43+00:00"
+        "pnl": 10.8,
+        "pnl_pct": 95.7,
+        "r": 0.957,
+        "at": "2026-12-04T15:31:54+00:00"
       },
       "price_trail": [
         {
@@ -2481,6 +2481,10 @@
         {
           "at": "2026-12-04T14:30:41+00:00",
           "price": 92.66
+        },
+        {
+          "at": "2026-12-04T15:31:51+00:00",
+          "price": 93.64
         }
       ]
     },
@@ -6356,12 +6360,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-02T17:31:48.565507+00:00",
       "live": {
-        "price": 7.24,
+        "price": 7.14,
         "kind": "stock",
-        "pnl": -14.8,
-        "pnl_pct": -30.2,
-        "r": -0.302,
-        "at": "2026-12-04T14:30:43+00:00"
+        "pnl": -16.85,
+        "pnl_pct": -34.4,
+        "r": -0.344,
+        "at": "2026-12-04T15:31:53+00:00"
       },
       "price_trail": [
         {
@@ -7035,6 +7039,10 @@
         {
           "at": "2026-12-04T14:30:41+00:00",
           "price": 7.24
+        },
+        {
+          "at": "2026-12-04T15:31:51+00:00",
+          "price": 7.1377
         }
       ]
     },
