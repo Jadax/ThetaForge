@@ -4,7 +4,7 @@
     "handle": "@thetaforge",
     "tagline": "Defined-risk option seller. Recommendations placed, receipts always."
   },
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-07",
   "account_equity": 25000,
   "verification": {
     "generator": "scripts/sync_journal.py",
@@ -25,7 +25,7 @@
       "closed": 50,
       "wins": 23,
       "realized_pnl": -576.11,
-      "unrealized_pnl": -17.3,
+      "unrealized_pnl": -16.4,
       "equity": null
     },
     "infinity_1k": {
@@ -37,12 +37,12 @@
       "closed": 2,
       "wins": 0,
       "realized_pnl": -16.04,
-      "unrealized_pnl": 6.88,
+      "unrealized_pnl": 7.74,
       "equity": 983.96
     }
   },
   "learning": {
-    "generated_at": "2026-12-04T20:54:02Z",
+    "generated_at": "2026-12-07T13:31:23Z",
     "window_days": 120,
     "closed_learnable": 44,
     "setups": [
@@ -386,9 +386,9 @@
     "symbol": "SPY",
     "since": "2026-10-16",
     "start": 763.25,
-    "last": 729.49,
+    "last": 728.08,
     "as_of": "2026-12-04",
-    "return_pct": -4.42,
+    "return_pct": -4.61,
     "series": [
       [
         "2026-10-16",
@@ -528,7 +528,7 @@
       ],
       [
         "2026-12-04",
-        729.49
+        728.08
       ]
     ]
   },
@@ -1906,12 +1906,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-06T15:03:34.148260+00:00",
       "live": {
-        "price": 92.33,
+        "price": 92.62,
         "kind": "stock",
-        "pnl": 6.88,
-        "pnl_pct": 61.0,
-        "r": 0.61,
-        "at": "2026-12-04T19:31:28+00:00"
+        "pnl": 7.74,
+        "pnl_pct": 68.6,
+        "r": 0.686,
+        "at": "2026-12-07T13:31:23+00:00"
       },
       "price_trail": [
         {
@@ -2501,6 +2501,10 @@
         {
           "at": "2026-12-04T19:31:25+00:00",
           "price": 92.335
+        },
+        {
+          "at": "2026-12-07T13:31:20+00:00",
+          "price": 92.62
         }
       ]
     },
@@ -6376,12 +6380,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-02T17:31:48.565507+00:00",
       "live": {
-        "price": 7.12,
+        "price": 7.16,
         "kind": "stock",
-        "pnl": -17.3,
-        "pnl_pct": -35.3,
-        "r": -0.353,
-        "at": "2026-12-04T19:31:28+00:00"
+        "pnl": -16.4,
+        "pnl_pct": -33.5,
+        "r": -0.335,
+        "at": "2026-12-07T13:31:23+00:00"
       },
       "price_trail": [
         {
@@ -7075,6 +7079,10 @@
         {
           "at": "2026-12-04T19:31:25+00:00",
           "price": 7.115
+        },
+        {
+          "at": "2026-12-07T13:31:20+00:00",
+          "price": 7.16
         }
       ]
     },
