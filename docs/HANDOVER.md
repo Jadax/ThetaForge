@@ -19,31 +19,28 @@
   of that back onto the loop — see the health-check starvation history in
   `CHANGELOG.md` (v1.17.2–v1.17.7).
 - `SCAN_CONCURRENCY` is **1** in both scanners. It is a rate-limit ceiling,
-  not just a speed choice — higher values got CBOE-429'd from Render's
+  not just a speed choice — higher values got CBOE-429'd from the old Render
   outbound IP (confirmed via Render logs; a local test will not reproduce
-  it). Lowering is safe; raising requires re-verifying against Render logs.
+  it). The Advisor now runs on Oracle, but the floor stays where it was
+  verified. Raising requires re-verifying against the VM's actual logs.
 - State is JSON under `data/` (gitignored). No database, task queue, or
-  live-order path. The Dockerfile exists because Render builds the single
-  Advisor service from it directly (`render.yaml`).
+  live-order path. The Dockerfile is an optional containerized deploy path;
+  production is systemd + uvicorn on the VM.
 
-## Render Free Tier (legacy host)
+## Render (decommissioned 2026-12)
 
-The Advisor now runs on the GCP e2-micro VM (`docs/GCP_ADVISOR_DEPLOYMENT.md`);
-the notes below apply only if it is ever moved back to Render.
+The Advisor runs on the Oracle Cloud Always Free VM
+(`docs/ORACLE_FREE_DEPLOYMENT.md`). Render is no longer a host and
+`render.yaml` was deleted so the Render Blueprint cannot rebuild the service
+on every push (its free tier OOM'd under the scanner's pandas workload, which
+is the "exceeded its memory limit" page that surfaced in the browser).
 
-
-- No persistent disk; sleeps after 15 minutes without HTTP traffic, wiping
-  in-process state (including IV history accumulated since boot).
-- `.github/workflows/keep-advisor-warm.yml` pings the public `/health/`
-  probe every 10 minutes so the instance stays up and `data/iv_history.json`
-  keeps its real 52-week history. Needs no secrets — `/health/` is
-  unauthenticated by design.
-- If the assigned service URL differs from `thetaforge-advisor.onrender.com`,
-  update `DEFAULT_ADVISOR_API` in `dashboard/app/page.tsx` and the URL in
-  that workflow to match.
-- When prompted at deploy, set `ADVISOR_API_TOKEN` to a strong private value
-  (kept out of `render.yaml` via `sync: false`). An unset value makes the
-  Advisor fail closed with 503 (`orchestrator/security.py`).
+- If a Render service still exists in the dashboard, **delete it** — nothing
+  in this repo or on the VMs references it anymore.
+- `.github/workflows/keep-advisor-warm.yml` is a health watchdog against the
+  VM's public `/health/` probe, not a keep-warm ping.
+- If any client still points at `*.onrender.com`, update it to the Oracle IP;
+  the terminal drops a cached Render base from `localStorage` automatically.
 
 ## Recommendation Pipeline (order matters)
 

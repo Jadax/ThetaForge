@@ -570,7 +570,7 @@ const NON_ACTIONABLE_STRATEGIES = new Set(["no_trade", "avoid_new_positions", "r
 // the one authoritative gate (BackgroundBrainScanner._passes_notification_floor
 // — IV rank for premium sales, |score| for directional picks). A second floor
 // here drifted from it twice and hid exactly the signals the executor acts on.
-const VERSION = "v1.17.38";
+const VERSION = "v1.17.39";
 
 export default function Home() {
   const [symbol, setSymbol] = useState("SPY");
@@ -692,6 +692,14 @@ export default function Home() {
   }
 
   useEffect(() => {
+    // Render is decommissioned (v1.17.39). A browser that was opened against
+    // the old *.onrender.com Advisor keeps that base in localStorage and
+    // would keep polling a service that now only answers with its free-tier
+    // "exceeded its memory limit" page — drop it and fall back to the VM.
+    const storedBase = window.localStorage.getItem("thetaforge-api-base");
+    if (storedBase && /onrender\.com/i.test(storedBase)) {
+      window.localStorage.removeItem("thetaforge-api-base");
+    }
     const saved = window.localStorage.getItem("thetaforge-api-base");
     const advisorBase = saved === "http://localhost:8000" || !saved ? DEFAULT_ADVISOR_API : saved;
     const savedToken = window.localStorage.getItem("thetaforge-advisor-token") || "";

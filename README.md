@@ -11,7 +11,8 @@
 ## Current Production Path
 
 - **Private terminal**: local or Cloudflare Pages behind Cloudflare Access,
-  backed by the Render Advisor. GitHub Pages hosts only the public journal.
+  backed by the Advisor on an Oracle Cloud Always Free VM. GitHub Pages hosts
+  only the public journal.
 - **Automatic discovery**: Screens up to 300 liquid/active underlyings and runs
   deeper options analysis on the evidence-based shortlist.
 - **Unified Brain**: Combines regime, volatility, technical, positioning, flow,
@@ -81,14 +82,13 @@ proximity. Selling premium is gated on elevated IV rank/percentile **and** a
 healthy VIX curve; an inverted curve or earnings inside 7 days blocks new
 positions.
 
-The hosted Render scanner cannot directly reach a Bridge running on a personal
-computer. Local IBKR discoveries are sent by the dashboard when the Bridge is
-connected; the hosted background scan otherwise uses its public discovery path.
-A scheduled GitHub Actions workflow (`.github/workflows/keep-advisor-warm.yml`)
-pings the Advisor's public `/health/` probe every 10 minutes so Render's free
-tier never idles it to sleep — a sleep/wake cycle would otherwise reset the
-persisted IV history and notification state on every wake, since Render's free
-web services have no persistent disk.
+The Advisor runs on an always-on Oracle Cloud Always Free VM, so the hosted
+scanner and the paper Bridge share one small private network; the Bridge is
+never exposed publicly. A scheduled GitHub Actions workflow
+(`.github/workflows/keep-advisor-warm.yml`) is now a watchdog rather than a
+keep-warm ping: it probes the Advisor's public `/health/` every 10 minutes and
+fails loudly the moment the service stops answering. The VM keeps
+`data/iv_history.json` and notification state on disk across restarts.
 
 ## Strategy Research Library
 
@@ -119,9 +119,9 @@ and execution tests.
 ```
 Dashboard (Cloudflare Access-gated terminal or localhost)
         │ authenticated HTTPS requests
-Advisor on Render (FastAPI + background scanner)
-        │ authenticated local request when an order is requested
-Paper-only IBKR Bridge on your computer
+Advisor on Oracle Cloud Always Free (FastAPI + background scanner)
+        │ authenticated private request when an order is requested
+Paper-only IBKR Bridge on the always-on executor VM
         │
 Paper TWS or IB Gateway
 ```
@@ -196,8 +196,8 @@ thetaforge/
 
 The deployed Advisor is a single FastAPI process using JSON files in `data/`
 for state. It does not use a database, Celery worker, Docker Compose, or a
-separate Go scanner. The Dockerfile remains because Render builds the service
-from it directly (see `render.yaml`).
+separate Go scanner. The Dockerfile is kept only as an optional containerized
+deploy path; production runs directly under systemd on the Oracle VM.
 
 ## Testing
 
@@ -212,14 +212,11 @@ All configuration via environment variables. See `.env.example`.
 
 ## Deployment
 
-The Advisor deploys to [Render](https://render.com)'s free web-service tier
-via `render.yaml` — it builds the existing `Dockerfile` directly, no separate
-image config needed. `.github/workflows/keep-advisor-warm.yml` pings the
-public `/health/` probe every 10 minutes so the free tier's 15-minute idle
-sleep never triggers; a sleep/wake cycle would otherwise reset the persisted
-IV history and notification state on every wake, since Render's free web
-services have no persistent disk. Full setup steps are in
-`docs/HANDOVER.md` → Deployment Requirements.
+The Advisor runs on an Oracle Cloud Always Free VM under systemd. GCP and
+Render are retired; `render.yaml` was removed so a Render Blueprint can no
+longer rebuild and OOM on every push. Rebuild/deploy steps are in
+`docs/ORACLE_FREE_DEPLOYMENT.md` and `docs/HANDOVER.md` → Deployment
+Requirements.
 
 ## Disclaimers
 

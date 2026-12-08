@@ -1,5 +1,24 @@
 # ThetaForge Changelog
 
+## v1.17.39 - 2026-12-08
+
+**Retired the last Render remnants and removed the failure mode behind the
+recurring "thetaforge-advisor exceeded its memory limit" page: the old free
+instance was still deployed from `render.yaml`, so every push rebuilt it and
+its 512 MB / 0.1 vCPU plan OOM'd under the scanning workload.**
+
+- Deleted `render.yaml` (Blueprint source) and the dead
+  `deployment/render_keepalive.sh` + `deployment/swap_advisor_gcp.sh`; the
+  Render service can no longer be rebuilt from this repo.
+- `dashboard/app/page.tsx`: a cached `*.onrender.com` API base in
+  `localStorage` is purged on load and the terminal falls back to the Oracle
+  VM (`DEFAULT_ADVISOR_API`), so an old tab can't keep polling the dead host.
+- README/HANDOVER updated to the real production path (Oracle Always Free
+  advisor + executor VMs, systemd, hourly journal publisher); the Render
+  section is now explicitly labelled decommissioned.
+- `.github/workflows/keep-advisor-warm.yml` remains a 10-minute health
+  watchdog against the VM probe (no secrets, fails loudly on downtime).
+
 ## v1.17.38 - 2026-11-21
 
 **Trade with the market: SPY below its 50-day average means no new longs and
