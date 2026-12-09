@@ -25,7 +25,7 @@
       "closed": 50,
       "wins": 23,
       "realized_pnl": -576.11,
-      "unrealized_pnl": -20.1,
+      "unrealized_pnl": -22.3,
       "equity": null
     },
     "infinity_1k": {
@@ -37,12 +37,12 @@
       "closed": 2,
       "wins": 0,
       "realized_pnl": -16.04,
-      "unrealized_pnl": 2.79,
+      "unrealized_pnl": 3.1,
       "equity": 983.96
     }
   },
   "learning": {
-    "generated_at": "2026-12-09T16:31:47Z",
+    "generated_at": "2026-12-09T17:30:54Z",
     "window_days": 120,
     "closed_learnable": 44,
     "setups": [
@@ -386,9 +386,9 @@
     "symbol": "SPY",
     "since": "2026-10-16",
     "start": 763.25,
-    "last": 724.22,
+    "last": 723.14,
     "as_of": "2026-12-09",
-    "return_pct": -5.11,
+    "return_pct": -5.26,
     "series": [
       [
         "2026-10-16",
@@ -540,7 +540,7 @@
       ],
       [
         "2026-12-09",
-        724.22
+        723.14
       ]
     ]
   },
@@ -1918,12 +1918,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-06T15:03:34.148260+00:00",
       "live": {
-        "price": 90.97,
+        "price": 91.07,
         "kind": "stock",
-        "pnl": 2.79,
-        "pnl_pct": 24.7,
-        "r": 0.247,
-        "at": "2026-12-09T16:31:47+00:00"
+        "pnl": 3.1,
+        "pnl_pct": 27.5,
+        "r": 0.275,
+        "at": "2026-12-09T17:30:54+00:00"
       },
       "price_trail": [
         {
@@ -2585,6 +2585,10 @@
         {
           "at": "2026-12-09T16:31:43+00:00",
           "price": 90.97
+        },
+        {
+          "at": "2026-12-09T17:30:51+00:00",
+          "price": 91.0725
         }
       ]
     },
@@ -6460,12 +6464,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-02T17:31:48.565507+00:00",
       "live": {
-        "price": 6.97,
+        "price": 6.87,
         "kind": "stock",
-        "pnl": -20.1,
-        "pnl_pct": -41.0,
-        "r": -0.41,
-        "at": "2026-12-09T16:31:46+00:00"
+        "pnl": -22.3,
+        "pnl_pct": -45.5,
+        "r": -0.455,
+        "at": "2026-12-09T17:30:54+00:00"
       },
       "price_trail": [
         {
@@ -7231,6 +7235,10 @@
         {
           "at": "2026-12-09T16:31:43+00:00",
           "price": 6.975
+        },
+        {
+          "at": "2026-12-09T17:30:51+00:00",
+          "price": 6.865
         }
       ]
     },
