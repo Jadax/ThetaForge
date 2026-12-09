@@ -4,7 +4,7 @@
     "handle": "@thetaforge",
     "tagline": "Defined-risk option seller. Recommendations placed, receipts always."
   },
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "account_equity": 25000,
   "verification": {
     "generator": "scripts/sync_journal.py",
@@ -37,12 +37,12 @@
       "closed": 2,
       "wins": 0,
       "realized_pnl": -16.04,
-      "unrealized_pnl": 6.13,
+      "unrealized_pnl": 5.82,
       "equity": 983.96
     }
   },
   "learning": {
-    "generated_at": "2026-12-08T19:31:53Z",
+    "generated_at": "2026-12-09T13:31:20Z",
     "window_days": 120,
     "closed_learnable": 44,
     "setups": [
@@ -386,9 +386,9 @@
     "symbol": "SPY",
     "since": "2026-10-16",
     "start": 763.25,
-    "last": 724.05,
+    "last": 724.36,
     "as_of": "2026-12-08",
-    "return_pct": -5.14,
+    "return_pct": -5.1,
     "series": [
       [
         "2026-10-16",
@@ -536,7 +536,7 @@
       ],
       [
         "2026-12-08",
-        724.05
+        724.36
       ]
     ]
   },
@@ -1914,12 +1914,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-06T15:03:34.148260+00:00",
       "live": {
-        "price": 92.08,
+        "price": 91.98,
         "kind": "stock",
-        "pnl": 6.13,
-        "pnl_pct": 54.4,
-        "r": 0.544,
-        "at": "2026-12-08T19:31:53+00:00"
+        "pnl": 5.82,
+        "pnl_pct": 51.6,
+        "r": 0.516,
+        "at": "2026-12-09T13:31:20+00:00"
       },
       "price_trail": [
         {
@@ -2565,6 +2565,10 @@
         {
           "at": "2026-12-08T19:31:50+00:00",
           "price": 92.085
+        },
+        {
+          "at": "2026-12-09T13:31:17+00:00",
+          "price": 91.98
         }
       ]
     },
@@ -6445,7 +6449,7 @@
         "pnl": -26.0,
         "pnl_pct": -53.1,
         "r": -0.531,
-        "at": "2026-12-08T19:31:53+00:00"
+        "at": "2026-12-09T13:31:20+00:00"
       },
       "price_trail": [
         {
@@ -7195,6 +7199,10 @@
         {
           "at": "2026-12-08T19:31:50+00:00",
           "price": 6.6801
+        },
+        {
+          "at": "2026-12-09T13:31:17+00:00",
+          "price": 6.68
         }
       ]
     },
