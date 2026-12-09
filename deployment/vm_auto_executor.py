@@ -75,8 +75,13 @@ ALGO_BUCKET = "algo_trader"
 INFINITY_BUCKET = "infinity_1k"
 INFINITY_ENABLED = os.getenv("INFINITY_BUCKET_ENABLED", "true").lower() == "true"
 INFINITY_RISK_PCT = float(os.getenv("INFINITY_RISK_PCT", "10"))
-INFINITY_MIN_OPTION_SCORE = float(os.getenv("INFINITY_MIN_OPTION_SCORE", "78"))
-INFINITY_MIN_POP = float(os.getenv("INFINITY_MIN_POP", "70"))
+# "Top setups only" was originally composite >= 78 / POP >= 70. Live data made
+# the composite arm unreachable: across 500 Brain notifications (Oct-Dec 2026)
+# the strongest option setup ever scored 73.3, so the $1k bucket could never
+# take an option trade. Aligned to the top of the observed distribution while
+# staying above the algo book's floor (65): composite >= 72, POP >= 65.
+INFINITY_MIN_OPTION_SCORE = float(os.getenv("INFINITY_MIN_OPTION_SCORE", "72"))
+INFINITY_MIN_POP = float(os.getenv("INFINITY_MIN_POP", "65"))
 INFINITY_MIN_EQUITY_SCORE = float(os.getenv("INFINITY_MIN_EQUITY_SCORE", "80"))
 INFINITY_MAX_POSITIONS = int(os.getenv("INFINITY_MAX_POSITIONS", "5"))
 INFINITY_MIN_AVAILABLE = 50.0

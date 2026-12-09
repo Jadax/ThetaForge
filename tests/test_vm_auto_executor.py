@@ -184,9 +184,17 @@ def test_top_setup_goes_to_the_1000_bucket(monkeypatch):
 
 
 def test_ordinary_setup_stays_with_the_algo_trader(monkeypatch):
-    client = _RoutingClient(_trade(74, 74, 74.0), _trade(75, 70, 74.0), STATE)
+    client = _RoutingClient(_trade(60, 60, 74.0), _trade(75, 70, 74.0), STATE)
     [order] = _run(client, monkeypatch)
     assert order["bucket"] == "algo_trader" and order["capital_limit"] == ex.CAPITAL_LIMIT
+
+
+def test_bucket_option_gate_matches_the_live_score_distribution(monkeypatch):
+    """72/65 is reachable by the top of the real notification distribution
+    (max composite 73.3 over 500 signals); the old 78/70 never was."""
+    client = _RoutingClient(_trade(72, 65, 74.0), _trade(75, 70, 74.0), STATE)
+    [order] = _run(client, monkeypatch)
+    assert order["bucket"] == "infinity_1k"
 
 
 def test_full_bucket_never_takes_a_trade(monkeypatch):

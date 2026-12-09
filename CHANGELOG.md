@@ -1,5 +1,25 @@
 # ThetaForge Changelog
 
+## v1.17.40 - 2026-12-09
+
+**$1000 to Infinity audit: the bucket itself works (3 journal trades, $986
+equity), but its options arm could never fire — the "top setups only" floor
+(composite >= 78, POP >= 70) sat above the entire live distribution of Brain
+signals (max composite 73.3 across 500 notifications, Oct–Dec).**
+
+- `deployment/vm_auto_executor.py`: `INFINITY_MIN_OPTION_SCORE` 78 → 72 and
+  `INFINITY_MIN_POP` 70 → 65, the top of the observed distribution and still
+  above the algo book's floor. Equity arm stays at score >= 80.
+- Tests: new regression for the reachable gate; ordinary routing case moved
+  below the bucket floor.
+- Diagnosis of the November–December drought (recorded here so it isn't
+  re-investigated): the options Brain has been `no_trade` because VIX term
+  structure is inverted and regime is bearish (premium selling blocked by
+  policy), equity notifications stopped with the SPY<SMA50 risk-off filter,
+  and today's FOMC print triggers the macro-proximity veto. The bucket also
+  hit occasional advisor read timeouts during its doubled sizing call; those
+  fall back to the algo book and retry on the next tick.
+
 ## v1.17.39 - 2026-12-08
 
 **Retired the last Render remnants and removed the failure mode behind the
