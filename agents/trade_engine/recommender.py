@@ -1,4 +1,4 @@
-"""
+﻿"""
 Trade Recommender - The Core Engine.
 Capital In - Specific Trades Out.
 
@@ -94,7 +94,7 @@ MAX_CSP_DELTA = 0.35
 # sector bucket (see SYMBOL_SECTOR). Correlated names trade together, so the
 # cap keeps a single macro/sector shock from hitting the whole book at once.
 MAX_CORRELATED_POSITIONS = 3
-# Broad sector buckets for the correlation cap (no paid data — a curated
+# Broad sector buckets for the correlation cap (no paid data â€” a curated
 # static map over the liquid-options universe). Symbols absent from the map
 # are treated as their own uncorrelated singleton, so an unknown name is never
 # silently lumped into a sector it may not belong to.
@@ -127,7 +127,7 @@ SYMBOL_SECTOR = {
     "SPY": "broad_index", "QQQ": "broad_index", "IWM": "broad_index", "DIA": "broad_index",
     # Remaining sector ETFs
     "XLC": "communications", "XLU": "utilities", "XLB": "materials",
-    # Wheel tier (background_scanner.LIQUID_OPTIONS_UNIVERSE) — grouped so the
+    # Wheel tier (background_scanner.LIQUID_OPTIONS_UNIVERSE) â€” grouped so the
     # cap catches names that trade together (cruise lines, crypto miners, EVs,
     # Brazil) instead of treating each as an uncorrelated singleton.
     "F": "autos", "RIVN": "autos", "NIO": "autos",
@@ -144,8 +144,8 @@ SYMBOL_SECTOR = {
 # inputs before it is eligible for the dashboard. Ranking alone is never enough.
 # Premium selling floor lowered 75 -> 70 (Oct 2026): over a live 4-symbol
 # merged-chain sweep with real route inputs (14,859 quality-gate calls),
-# composite 75 was the *sole* blocker for 100% of candidates — best sell
-# setups scored 69.7–74.1 (AAPL iron_condor 74.1/edge 63.5, XLE bull_put
+# composite 75 was the *sole* blocker for 100% of candidates â€” best sell
+# setups scored 69.7â€“74.1 (AAPL iron_condor 74.1/edge 63.5, XLE bull_put
 # 72.9/edge 65.3) and never once reached 75. POP, edge, and volatility
 # sub-gates keep their own thresholds, so this loosens only the aggregate.
 # Lowered again 70 -> 65 (Oct 22 2026): the autonomous executor's first
@@ -154,18 +154,18 @@ SYMBOL_SECTOR = {
 # out every sell setup in a neutral regime in practice. Structure-level
 # floors (POP>=55, edge>=60, credit/width>=0.25, per-strategy leg OI,
 # probability-of-touch<=70, IV>HV, trend/expected-move/earnings vetoes)
-# still decide eligibility — the composite floor only stops the aggregate.
+# still decide eligibility â€” the composite floor only stops the aggregate.
 # Restored 65 -> 70 (Oct 24 2026): both loosenings above were measured while
 # StrategyScorer._score_edge added the IV-over-HV premium in decimals (a
 # 15-vol-point premium contributed 0.45 instead of 25), so every seller's edge
-# term — 25-35% of the composite weight — was pinned near its 50 baseline.
+# term â€” 25-35% of the composite weight â€” was pinned near its 50 baseline.
 # With edge scored in vol points, real sell setups land ~4-9 points higher and
 # the 70 floor is no longer a de facto ban; keeping 65 would have stacked a
 # workaround on top of the fix.
 MIN_COMPOSITE_SCORE = 70.0
 # Debit spreads buy premium only when the Brain's IV-Rank ceiling authorizes
 # that (MIN_IV_RANK_BUY=45), which is the opposite side of the same decision
-# — so their composite floor is the scorer's declared baseline, not baseline+5.
+# â€” so their composite floor is the scorer's declared baseline, not baseline+5.
 # StrategyScorer documents "Normalize around 70 = baseline"; a 70 floor made
 # every buy structure structurally unreachable over a live 12,530-pair chain
 # sweep (Oct 2026, measured best 69.9) while 946 pairs cleared the execution
@@ -210,7 +210,7 @@ MIN_IV_RANK_BUY = 45
 # the recommender agree on the same crash-regime line.
 MAX_VIX_SELL = 30
 # An iron condor collecting less than a third of its wing width is a
-# lottery-ticket structure with a huge max-loss tail — not a core book trade.
+# lottery-ticket structure with a huge max-loss tail â€” not a core book trade.
 MIN_IRON_CONDOR_CREDIT_TO_WIDTH = 0.33
 # A tested short strike is where premium sellers lose money: the probability of
 # touch (POT) accounts for the path, not just the expiry. Short strikes likely
@@ -224,12 +224,12 @@ MIN_SPREAD_CREDIT = 0.15
 # floor above.
 MIN_CREDIT_SPREAD_CREDIT_TO_WIDTH = 0.25
 
-# ── Empirical outcome gate ─────────────────────────────────────────────────
+# â”€â”€ Empirical outcome gate â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # Model POP is a probability; realized outcomes are the ground truth. The gate
-# reads the published journal (the single source of truth — only actually
+# reads the published journal (the single source of truth â€” only actually
 # placed paper trades) and refuses a short-premium strategy whose realized
 # record is persistently losing. Too few samples or any fetch failure fail
-# open — the gate never mints a rejection from unavailable data, and a cached
+# open â€” the gate never mints a rejection from unavailable data, and a cached
 # TTL keeps the scan path off the network except on first use.
 EMPIRICAL_JOURNAL_URL = "https://journal.astraiva.app/trades.json"
 MIN_EMPIRICAL_SAMPLES = 10
@@ -327,7 +327,7 @@ def _summarize_tally(tally: Dict[str, Any]) -> Dict[str, Any]:
 class TradeRecommender:
     """
     The complete trade recommendation engine.
-    Takes capital in → produces specific trades out.
+    Takes capital in â†’ produces specific trades out.
     """
 
     def __init__(self):
@@ -352,7 +352,7 @@ class TradeRecommender:
         market_trend: Optional[str] = None,
     ) -> AdvisoryOutput:
         """
-        MAIN ENTRY POINT: Capital In → Trade Recommendations Out.
+        MAIN ENTRY POINT: Capital In â†’ Trade Recommendations Out.
         
         Args:
             account: User's IBKR account info
@@ -466,15 +466,15 @@ class TradeRecommender:
         # Step 4c: High-win-rate context gates (trade with the trend, sell
         # premium only outside the 1-SD expected move, only at 21-60 DTE).
         # A mechanically-perfect structure on a strong chain is still refused
-        # when the *context* — trend, distance to the expected move, time
-        # remaining — is wrong; high win rates come from context selection.
+        # when the *context* â€” trend, distance to the expected move, time
+        # remaining â€” is wrong; high win rates come from context selection.
         all_candidates = [
             candidate for candidate in all_candidates
             if self._passes_high_winrate_gate(candidate)
         ]
         tally["funnel"]["passed_context"] = len(all_candidates)
 
-        # Step 4d: Empirical outcome gate — model POP is a probability, not a
+        # Step 4d: Empirical outcome gate â€” model POP is a probability, not a
         # track record. A short-premium strategy that is *actually losing* on
         # the paper journal is refused here even when its expiry POP clears
         # every model gate. Fails open below MIN_EMPIRICAL_SAMPLES and on any
@@ -685,7 +685,7 @@ class TradeRecommender:
                     if cand:
                         candidates.append(cand)
 
-            # Strategy 3: Bull Put Credit Spreads — short at a HIGHER strike,
+            # Strategy 3: Bull Put Credit Spreads â€” short at a HIGHER strike,
             # long below it (ascending list: longs are the entries before i).
             for i, short_put in enumerate(puts):
                 for long_put in puts[:i]:
@@ -728,7 +728,7 @@ class TradeRecommender:
                     if cand:
                         candidates.append(cand)
 
-            # Strategy 7: Put Debit Spreads — long at a HIGHER strike, short
+            # Strategy 7: Put Debit Spreads â€” long at a HIGHER strike, short
             # below it (ascending list: shorts are the entries before i).
             for i, long_put in enumerate(puts):
                 for short_put in puts[:i]:
@@ -871,7 +871,7 @@ class TradeRecommender:
             if isinstance(delta, (int, float)):
                 d = abs(float(delta))
                 d = d * 100 if d <= 1 else d
-                if abs(d - 16.0) > 6.0:
+                if abs(d - 15.0) > 6.0:
                     continue
             else:
                 continue
@@ -896,7 +896,13 @@ class TradeRecommender:
             credit = cls._executable_credit(opt, long_leg)
             if credit is None or credit < MIN_SPREAD_CREDIT:
                 continue
-            if not cls._passes_credit_spread_execution_gate(opt, long_leg, credit, actual_width):
+            # The generic 25%-of-width floor is calibrated for ~30-delta
+            # spreads; a ~16-delta 1-SD spread collects ~16% of width by
+            # construction. The sleeve instead relies on delta/POP, 1-SD
+            # context, credit >= $0.15 and per-leg OI >= 100.
+            if not cls._has_minimum_open_interest(opt, MIN_CREDIT_SPREAD_LEG_OI):
+                continue
+            if not cls._has_minimum_open_interest(long_leg, MIN_CREDIT_SPREAD_LEG_OI):
                 continue
             capital = (actual_width - credit) * 100
             roi = cls().roi_calc.credit_spread_roi(
@@ -904,7 +910,7 @@ class TradeRecommender:
                 float(nvrp.get("iv", 0.20) or 0.20),
             )
             quality = credit / actual_width
-            key = (quality, -abs(d - 16.0) if isinstance(delta, (int, float)) else 0)
+            key = (quality, -abs(d - 15.0) if isinstance(delta, (int, float)) else 0)
             if best is None or key > best[0]:
                 best = (key, opt, long_leg, expiry, dte, strike, long_strike, actual_width, credit, capital, roi)
         if best is None:
@@ -1023,7 +1029,7 @@ class TradeRecommender:
         Probability of touch is higher than probability of profit at the same
         strike because it counts *any* visit to the level before expiry, not
         just finishing through it. A short strike with a high touch probability
-        is a position that is frequently tested — and tested shorts are where
+        is a position that is frequently tested â€” and tested shorts are where
         premium sellers give the edge back. Debit spreads' short (hedge) legs
         are not sell decisions and are deliberately excluded.
         """
@@ -1147,7 +1153,7 @@ class TradeRecommender:
         Model probability of profit is not the same thing as a win rate; this
         gate checks the journal of actually-placed paper trades. It fails open
         below MIN_EMPIRICAL_SAMPLES and on any fetch error, so a new or
-        unverifiable book never gets a fabricated rejection — the gate only
+        unverifiable book never gets a fabricated rejection â€” the gate only
         acts when there is real evidence of a losing strategy.
         """
         strategy = candidate.get("type")
@@ -1239,7 +1245,7 @@ class TradeRecommender:
         max_profit = float(max_profit or 0)
         max_loss = float(max_loss or 0)
         if max_profit <= 0 or max_loss <= 0:
-            # No defined-risk boundary set — the two-outcome model is the best
+            # No defined-risk boundary set â€” the two-outcome model is the best
             # available reading (matches the pre-existing expected_value).
             return round(max_profit * pop - max_loss * (1.0 - pop), 4)
 
@@ -1407,7 +1413,7 @@ class TradeRecommender:
         if credit < MIN_SPREAD_CREDIT:
             return None
 
-        # The short leg is the executed side — it must be liquid.
+        # The short leg is the executed side â€” it must be liquid.
         width = short_strike - long_strike
         if not self._passes_credit_spread_execution_gate(short_put, long_put, credit, width):
             return None
@@ -1467,7 +1473,7 @@ class TradeRecommender:
         if credit < MIN_SPREAD_CREDIT:
             return None
 
-        # The short leg is the executed side — it must be liquid.
+        # The short leg is the executed side â€” it must be liquid.
         width = long_strike - short_strike
         if not self._passes_credit_spread_execution_gate(short_call, long_call, credit, width):
             return None
@@ -1629,7 +1635,7 @@ class TradeRecommender:
         if long_strike >= short_strike or long_strike < stock_price * 0.97:
             return None
 
-        # The short leg is the executed side — it must be liquid.
+        # The short leg is the executed side â€” it must be liquid.
         if not self._has_liquidity(short_call):
             return None
 
@@ -1695,7 +1701,7 @@ class TradeRecommender:
         if long_strike <= short_strike or long_strike > stock_price * 1.03:
             return None
 
-        # The short leg is the executed side — it must be liquid.
+        # The short leg is the executed side â€” it must be liquid.
         if not self._has_liquidity(short_put):
             return None
 
@@ -2020,7 +2026,7 @@ class TradeRecommender:
 
         f = (p*b - q) / b, halved for conservatism, clamped to [0, 0.5].
         A structure whose max loss dwarfs its max profit legitimately sizes to
-        zero — the win rate alone was never a valid position-size input.
+        zero â€” the win rate alone was never a valid position-size input.
         """
         prob_win = float(roi_data.get("probability_of_profit", 0) or 0) / 100.0
         max_profit = roi_data.get("max_profit")
@@ -2113,9 +2119,9 @@ class TradeRecommender:
         regime = nvrp.get("regime", "neutral")
 
         if regime in ["strong_sell_vol", "sell_vol"]:
-            parts.append("IV exceeds realized volatility (positive NVRP) → edge in selling premium")
+            parts.append("IV exceeds realized volatility (positive NVRP) â†’ edge in selling premium")
         elif regime in ["strong_buy_vol", "buy_vol"]:
-            parts.append("Realized volatility exceeds IV (negative NVRP) → edge in buying options")
+            parts.append("Realized volatility exceeds IV (negative NVRP) â†’ edge in buying options")
 
         if score.get("technical_score", 0) > 70:
             parts.append("Technical indicators align with trade direction")
@@ -2160,16 +2166,16 @@ class TradeRecommender:
 
         total_deployed = sum(r.capital_required for r in recommendations)
         if total_deployed > account.buying_power * 0.5:
-            warnings.append(f"⚠ Would deploy {total_deployed:.0f} ({total_deployed/account.buying_power*100:.0f}%) of buying power")
+            warnings.append(f"âš  Would deploy {total_deployed:.0f} ({total_deployed/account.buying_power*100:.0f}%) of buying power")
 
         new_delta = sum(
             leg.contract.delta * 100 * (1 if leg.action == "BUY" else -1)
             for r in recommendations for leg in (r.legs or [])
         )
         if abs(portfolio_greeks.get("net_delta", 0) + new_delta) > MAX_PORTFOLIO_DELTA:
-            warnings.append(f"⚠ Net delta would approach limit ({MAX_PORTFOLIO_DELTA})")
+            warnings.append(f"âš  Net delta would approach limit ({MAX_PORTFOLIO_DELTA})")
 
         if len(account.current_positions) + len(recommendations) > account.max_positions:
-            warnings.append(f"⚠ Would exceed max positions ({account.max_positions})")
+            warnings.append(f"âš  Would exceed max positions ({account.max_positions})")
 
         return warnings
