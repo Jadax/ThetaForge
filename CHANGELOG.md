@@ -1,6 +1,14 @@
 # ThetaForge Changelog
 
-## v1.17.43 - 2026-12-17
+## v1.17.47 - 2026-12-17
+
+**Theta sleeve fires end-to-end in live /recommend: wing sized to per-trade
+risk, sleeve credit floor $0.10, ~15-delta target; executor CAPITAL_LIMIT
+raised 5000 → 25000 so a $5-wide SPY vertical fits the 2% risk budget
+(live probe: SPY bear_call SELL 736C / BUY 739C 2027-01-22, POP 82.3%, max
+loss $253).**
+
+## v1.17.46 - 2026-12-17
 
 **Fix theta sleeve contract-type read: live chains carry `option_type` (not
 `type`), so `_theta_sleeve_candidates` saw no calls/puts and returned nothing
