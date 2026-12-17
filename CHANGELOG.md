@@ -1,5 +1,24 @@
 # ThetaForge Changelog
 
+## v1.17.41 - 2026-12-17
+
+**Research-driven calibration after a review of the 52-trade record
+(44% win, -$592, -2.4% vs SPY -8.65%) and external backtests of defined-risk
+premium selling: the sell-side edge floor was rejecting every ordinary
+rich-vol setup.**
+
+- `docs/STRATEGY_RESEARCH.md`: evidence brief with sources (tastytrade,
+  ProjectFinance 41,600 SPY trades, OptionsPilot SPY backtests, ApexVol,
+  ThetaBench real-chain study, open-source PyOptionTrader/optopsy/wheel
+  backtesters) and the gap analysis vs our funnel.
+- `agents/trade_engine/recommender.py`: `MIN_EDGE_SCORE_SELL = 55` for
+  csp / cc / bull_put / bear_call / iron_condor (debit stays 60). With edge
+  centred on 50 and IVR only credited above 50, the old 60 floor demanded
+  IV-over-HV ≥ ~3.3 vol points; live funnel on Dec 16 showed `edge below 60`
+  as the top rejection reason (210/392 IWM bear-call candidates).
+  Structure, vol, context, learning, selection and manager rules unchanged.
+- Test added for the split edge floor.
+
 ## v1.17.40 - 2026-12-09
 
 **$1000 to Infinity audit: the bucket itself works (3 journal trades, $986

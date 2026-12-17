@@ -172,6 +172,16 @@ MIN_COMPOSITE_SCORE = 70.0
 # gate. Sell structures share the same 70 bar since the Oct 2026 sweep.
 MIN_COMPOSITE_SCORE_DEBIT = 70.0
 MIN_EDGE_SCORE = 60.0
+# Sell-side edge floor is lower than the directional/debit floor because the
+# edge sub-score is centred on 50 and only credits IV rank above 50
+# (min((iv_rank-50)*0.3, 15)); with the 60 floor a seller needed IV-over-HV
+# >= ~3.3 vol points (or IVR >= 83) just to clear the aggregate. Measured
+# live on 2026-12-16: edge<60 was the top rejection reason for IWM (210 of
+# 392 bear-call candidates) and XLE. Research (tastytrade / ProjectFinance /
+# OptionsPilot / ApexVol) licenses defined-risk selling from ~IVR 30 with a
+# positive variance premium; structure gates (PoT, 1-SD expected move, DTE
+# band, OI, IV>HV, credit/width, trend, earnings/macro) still decide.
+MIN_EDGE_SCORE_SELL = 55.0
 MIN_PROBABILITY_OF_PROFIT = 55.0
 MIN_PROBABILITY_OF_PROFIT_DEBIT = 45.0
 MIN_LIQUIDITY_VOLUME = 10
@@ -833,11 +843,16 @@ class TradeRecommender:
         composite = score.get("composite_score", 0)
         edge = score.get("edge_score", 0)
         pop = roi.get("probability_of_profit", 0)
+        min_edge = (
+            MIN_EDGE_SCORE_SELL
+            if strategy in ("csp", "cc", "bull_put", "bear_call", "iron_condor")
+            else MIN_EDGE_SCORE
+        )
         reason = None
         if composite < min_composite:
             reason = f"composite below {min_composite:.0f}"
-        elif edge < MIN_EDGE_SCORE:
-            reason = f"edge below {MIN_EDGE_SCORE:.0f}"
+        elif edge < min_edge:
+            reason = f"edge below {min_edge:.0f}"
         elif pop < min_pop:
             reason = f"POP below {min_pop:.0f}%"
         else:

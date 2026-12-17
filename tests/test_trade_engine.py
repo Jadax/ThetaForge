@@ -374,15 +374,38 @@ def test_recommender_debit_composite_floor_is_scorer_baseline():
     )
     # Sell-family bar restored to 70 (Oct 24 2026): the 65 loosening was
     # compensating for the decimal-vs-points edge bug, now fixed.
-    assert recommender._passes_quality_gate(
-        {"composite_score": 70, "edge_score": 60},
-        {"probability_of_profit": 55},
-        "bull_put", {"iv_rank": 50, "vix": 20, "iv": 0.35, "hv_20": 0.30},
-    )
     assert not recommender._passes_quality_gate(
         {"composite_score": 69.9, "edge_score": 60},
         {"probability_of_profit": 55},
         "bull_put", {"iv_rank": 50, "vix": 20, "iv": 0.35, "hv_20": 0.30},
+    )
+
+
+def test_sell_family_has_a_lower_edge_floor_than_debit():
+    """Sell-side edge is centred on 50 and subtracts below IVR 50, so the 60
+    floor rejected every ordinary rich-vol setup; sell structures get 55,
+    debit structures keep 60, and both still require composite 70 + POP."""
+    recommender = TradeRecommender()
+    nvrp = {"iv_rank": 50, "vix": 20, "iv": 0.35, "hv_20": 0.30}
+    assert recommender._passes_quality_gate(
+        {"composite_score": 72, "edge_score": 56},
+        {"probability_of_profit": 60},
+        "bear_call", nvrp,
+    )
+    assert not recommender._passes_quality_gate(
+        {"composite_score": 72, "edge_score": 54},
+        {"probability_of_profit": 60},
+        "bear_call", nvrp,
+    )
+    assert not recommender._passes_quality_gate(
+        {"composite_score": 72, "edge_score": 56},
+        {"probability_of_profit": 60},
+        "call_debit", nvrp,
+    )
+    assert not recommender._passes_quality_gate(
+        {"composite_score": 69.9, "edge_score": 60},
+        {"probability_of_profit": 55},
+        "bull_put", nvrp,
     )
 
 def test_recommender_creates_account():
