@@ -448,7 +448,7 @@ class TradeRecommender:
             # empirical, market, learning and selection gates still apply.
             candidates.extend(self._theta_sleeve_candidates(
                 symbol, stock_price, chain, symbol_volatility,
-                technical_data.get(symbol, {}),
+                technical_data.get(symbol, {}), risk_per_trade,
             ))
             all_candidates.extend(candidates)
         tally["symbol"] = None
@@ -830,7 +830,7 @@ class TradeRecommender:
 
     @classmethod
     def _theta_sleeve_candidates(
-        cls, symbol, stock_price, chain, nvrp, tech,
+        cls, symbol, stock_price, chain, nvrp, tech, risk_per_trade=None,
     ) -> List[Dict[str, Any]]:
         """Mechanical defined-risk vertical in the trend direction.
 
@@ -851,6 +851,10 @@ class TradeRecommender:
             return []
         today = _dt.date.today()
         width = max(1.0, round(stock_price * 0.005))
+        if risk_per_trade:
+            # Sleeve must fit the executor's per-trade risk budget
+            # (max loss = (width - credit) * 100).
+            width = max(1.0, min(width, math.floor(float(risk_per_trade) / 100.0)))
         best = None
         for opt in chain:
             if str(opt.get("option_type") or opt.get("type") or "").upper() != ctype:
@@ -894,7 +898,7 @@ class TradeRecommender:
             long_strike = float(long_leg.get("strike", 0))
             actual_width = abs(long_strike - strike)
             credit = cls._executable_credit(opt, long_leg)
-            if credit is None or credit < MIN_SPREAD_CREDIT:
+            if credit is None or credit < 0.10:
                 continue
             # The generic 25%-of-width floor is calibrated for ~30-delta
             # spreads; a ~16-delta 1-SD spread collects ~16% of width by
