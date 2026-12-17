@@ -1,5 +1,18 @@
 # ThetaForge Changelog
 
+## v1.17.42 - 2026-12-17
+
+**Theta sleeve MVP (docs/STRATEGY_RESEARCH.md §2): the recommender now adds a
+mechanical, evidence-based defined-risk credit spread in the trend direction
+(30–45 DTE, ~16-delta short strike, ~1%-of-spot width, executable credit ≥25%
+of width, leg OI ≥100) without requiring the aggregate composite/edge score.
+Downstream touch/context/empirical/market/learning/selection gates and the
+existing manager exits (50% TP, 2× stop, 21-DTE exit) still apply.**
+
+- `agents/trade_engine/recommender.py`: `_theta_sleeve_candidates()` wired
+  into candidate generation; marked `sleeve: "theta_baseline"`.
+- Test covers bear-call selection in a downtrend and neutral-regime skip.
+
 ## v1.17.41 - 2026-12-17
 
 **Research-driven calibration after a review of the 52-trade record

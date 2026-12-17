@@ -440,6 +440,16 @@ class TradeRecommender:
             )
             if allowed_types is not None:
                 candidates = [c for c in candidates if c.get("type") in allowed_types]
+            # Research-backed theta sleeve (docs/STRATEGY_RESEARCH.md): a
+            # mechanical 30-45 DTE, ~0.20-delta defined-risk vertical in the
+            # trend direction, priced with the same executable credit /
+            # liquidity / risk gates as the scored path but NOT requiring the
+            # aggregate composite/edge score. Downstream touch, context,
+            # empirical, market, learning and selection gates still apply.
+            candidates.extend(self._theta_sleeve_candidates(
+                symbol, stock_price, chain, symbol_volatility,
+                technical_data.get(symbol, {}),
+            ))
             all_candidates.extend(candidates)
         tally["symbol"] = None
         tally["funnel"]["passed_quality"] = len(all_candidates)
@@ -817,6 +827,118 @@ class TradeRecommender:
             and cls._has_minimum_open_interest(short_leg, MIN_CREDIT_SPREAD_LEG_OI)
             and cls._has_minimum_open_interest(long_leg, MIN_CREDIT_SPREAD_LEG_OI)
         )
+
+    @classmethod
+    def _theta_sleeve_candidates(
+        cls, symbol, stock_price, chain, nvrp, tech,
+    ) -> List[Dict[str, Any]]:
+        """Mechanical defined-risk vertical in the trend direction.
+
+        Evidence (docs/STRATEGY_RESEARCH.md): 30-45 DTE, ~16-delta short
+        strike (1-SD OTM), width ~1% of spot, executable credit >= 25% of
+        width, both legs OI >= 100. Management (50% take-profit, 2x-credit
+        stop, 21-DTE exit) is already owned by the position manager.
+        """
+        import datetime as _dt
+        if not chain or stock_price <= 0:
+            return []
+        trend = str(tech.get("trend") or "").lower()
+        if trend == "bearish":
+            ctype, roi_side = "CALL", "call"
+        elif trend == "bullish":
+            ctype, roi_side = "PUT", "put"
+        else:
+            return []
+        today = _dt.date.today()
+        width = max(1.0, round(stock_price * 0.01))
+        best = None
+        for opt in chain:
+            if str(opt.get("type", "")).upper() != ctype:
+                continue
+            expiry = str(opt.get("expiry") or "")
+            try:
+                dte = (_dt.date.fromisoformat(expiry[:10]) - today).days
+            except ValueError:
+                continue
+            if not 30 <= dte <= 45:
+                continue
+            strike = float(opt.get("strike", 0) or 0)
+            if ctype == "CALL" and strike <= stock_price:
+                continue
+            if ctype == "PUT" and not 0 < strike < stock_price:
+                continue
+            delta = opt.get("delta")
+            if isinstance(delta, (int, float)):
+                d = abs(float(delta))
+                d = d * 100 if d <= 1 else d
+                if abs(d - 16.0) > 6.0:
+                    continue
+            else:
+                continue
+            long_target = strike + width if ctype == "CALL" else strike - width
+            if long_target <= 0:
+                continue
+            long_leg = min(
+                (
+                    o for o in chain
+                    if str(o.get("type", "")).upper() == ctype
+                    and str(o.get("expiry") or "") == expiry
+                    and float(o.get("strike", 0) or 0) > 0
+                    and (float(o["strike"]) > strike if ctype == "CALL" else float(o["strike"]) < strike)
+                ),
+                key=lambda o: abs(float(o.get("strike", 0)) - long_target),
+                default=None,
+            )
+            if long_leg is None:
+                continue
+            long_strike = float(long_leg.get("strike", 0))
+            actual_width = abs(long_strike - strike)
+            credit = cls._executable_credit(opt, long_leg)
+            if credit is None or credit < MIN_SPREAD_CREDIT:
+                continue
+            if not cls._passes_credit_spread_execution_gate(opt, long_leg, credit, actual_width):
+                continue
+            capital = (actual_width - credit) * 100
+            roi = cls().roi_calc.credit_spread_roi(
+                strike, long_strike, credit, dte, stock_price, roi_side,
+                float(nvrp.get("iv", 0.20) or 0.20),
+            )
+            quality = credit / actual_width
+            key = (quality, -abs(d - 16.0) if isinstance(delta, (int, float)) else 0)
+            if best is None or key > best[0]:
+                best = (key, opt, long_leg, expiry, dte, strike, long_strike, actual_width, credit, capital, roi)
+        if best is None:
+            return []
+        _, short_leg, long_leg, expiry, dte, strike, long_strike, width_actual, credit, capital, roi = best
+        score = cls().scorer.score_strategy(
+            StrategyType.BEAR_CALL_CREDIT if ctype == "CALL" else StrategyType.BULL_PUT_CREDIT,
+            cls()._strategy_market_context(nvrp, tech),
+            {
+                "iv": nvrp.get("iv", 0.20), "dte": dte,
+                "volume": short_leg.get("volume", 0), "open_interest": short_leg.get("open_interest", 0),
+                "bid": short_leg.get("bid", 0), "ask": short_leg.get("ask", 0),
+                "credit": credit, "max_profit": credit * 100,
+                "max_loss": (width_actual - credit) * 100,
+            },
+            tech, {},
+        )
+        return [{
+            "type": "bear_call" if ctype == "CALL" else "bull_put",
+            "sleeve": "theta_baseline",
+            "symbol": symbol,
+            "stock_price": stock_price,
+            "short_strike": strike,
+            "long_strike": long_strike,
+            "expiry": expiry,
+            "dte": dte,
+            "credit": credit,
+            "width": width_actual,
+            "capital_required": capital,
+            "roi": roi,
+            "score": score,
+            "nvrp": nvrp,
+            "legs": [{**short_leg, "action": "SELL"}, {**long_leg, "action": "BUY"}],
+        }]
 
     @classmethod
     def _passes_quality_gate(

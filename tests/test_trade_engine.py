@@ -1,4 +1,4 @@
-"""
+﻿"""
 Tests for the Trade Recommendation Engine.
 Covers ROI calculator, analytics, strategy scorer, recommender,
 and unusual activity detector.
@@ -627,7 +627,7 @@ def test_iron_condor_requires_credit_to_width():
         return {"strike": strike, "bid": bid, "ask": ask, "volume": 1000,
                 "open_interest": 5000, "delta": delta}
     # Wings are 5 wide on each side but the combined credit is only 0.90
-    # (0.18 of width) — far below the 1/3 threshold.
+    # (0.18 of width) â€” far below the 1/3 threshold.
     thin_puts = [make_option(85, 0.25, 0.30, -0.1), make_option(90, 0.75, 0.80, -0.2), make_option(95, 1.75, 1.80, -0.35)]
     thin_calls = [make_option(105, 1.75, 1.80, 0.35), make_option(110, 0.75, 0.80, 0.2), make_option(115, 0.25, 0.30, 0.1)]
     assert recommender._score_iron_condor(
@@ -727,7 +727,7 @@ def test_correlation_cap_limits_sector_concentration():
 
 
 def test_correlation_cap_does_not_fabricate_correlations():
-    """Unknown symbols are uncorrelated singletons — never lumped in."""
+    """Unknown symbols are uncorrelated singletons â€” never lumped in."""
     recommender = TradeRecommender()
     account = AccountInfo(
         total_equity=100000, buying_power=200000, cash_available=100000,
@@ -744,7 +744,7 @@ def test_correlation_cap_does_not_fabricate_correlations():
     assert len(selected) == 3
 
 
-# ── empirical outcome gate (realized journal evidence) ─────────────────────
+# â”€â”€ empirical outcome gate (realized journal evidence) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def test_empirical_gate_fails_open_without_evidence(monkeypatch):
     """A fetch failure (or an empty journal) must never mint a rejection."""
@@ -1137,7 +1137,7 @@ if __name__ == "__main__":
     print(f"\n{passed} passed, {failed} failed out of {len(tests)} tests")
 
 
-# ── Wheel / CSP path on a small ($5k) options book ─────────────────────────
+# â”€â”€ Wheel / CSP path on a small ($5k) options book â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _wheel_chain(spot, iv=0.50, dte=45, symbol="XYZ"):
     """Black-Scholes-priced put chain with realistic bid/ask and deltas."""
@@ -1230,7 +1230,7 @@ def test_edge_score_counts_volatility_premium_in_points():
     assert debit < flat                           # buying rich vol is penalised
 
 
-# ── v1.17.29: scoring inputs that kept premium sales just under the floor ────
+# â”€â”€ v1.17.29: scoring inputs that kept premium sales just under the floor â”€â”€â”€â”€
 
 def test_premium_sales_pass_their_theta_to_the_scorer():
     from agents.trade_engine.recommender import TradeRecommender
@@ -1292,3 +1292,25 @@ def test_fear_put_strike_sits_a_full_expected_move_below_spot():
 def test_one_csp_never_ties_up_more_than_30_pct_of_the_book():
     """A $20 name's 17-18 strike needs $1,700+ of cash: over 30% of $5k."""
     assert not any(r.strategy_type == StrategyType.CASH_SECURED_PUT for r in _wheel_recommend(20.0))
+
+def test_theta_sleeve_builds_mechanical_bear_call_in_downtrend():
+    """Mechanical sleeve: 30-45 DTE, ~16 delta, ~1% wide, credit >=25% width."""
+    import datetime as dt
+    rec = TradeRecommender()
+    expiry = (dt.date.today() + dt.timedelta(days=35)).isoformat()
+    chain = [
+        {"symbol": "SPY", "expiry": expiry, "strike": 105.0, "type": "CALL", "bid": 0.30, "ask": 0.34,
+         "delta": 0.16, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+        {"symbol": "SPY", "expiry": expiry, "strike": 106.0, "type": "CALL", "bid": 0.04, "ask": 0.05,
+         "delta": 0.10, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+        {"symbol": "SPY", "expiry": expiry, "strike": 104.0, "type": "PUT", "bid": 1.0, "ask": 1.1,
+         "delta": -0.30, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+    ]
+    nvrp = {"iv": 0.25, "hv_20": 0.20, "iv_rank": 50, "vix": 20, "trend": "bearish"}
+    out = rec._theta_sleeve_candidates("SPY", 100.0, chain, nvrp, {"trend": "bearish"})
+    assert len(out) == 1
+    cand = out[0]
+    assert cand["type"] == "bear_call" and cand["sleeve"] == "theta_baseline"
+    assert cand["short_strike"] == 105.0 and cand["long_strike"] == 106.0
+    assert cand["legs"][0]["action"] == "SELL" and cand["legs"][1]["action"] == "BUY"
+    assert rec._theta_sleeve_candidates("SPY", 100.0, chain, nvrp, {"trend": "neutral"}) == []
