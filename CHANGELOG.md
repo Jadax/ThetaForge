@@ -1,5 +1,12 @@
 # ThetaForge Changelog
 
+## v1.17.43 - 2026-12-17
+
+**Fix theta sleeve contract-type read: live chains carry `option_type` (not
+`type`), so `_theta_sleeve_candidates` saw no calls/puts and returned nothing
+(zero candidates on SPY/QQQ/IWM/XLF in live /recommend probe). Accept both
+keys.**
+
 ## v1.17.42 - 2026-12-17
 
 **Theta sleeve MVP (docs/STRATEGY_RESEARCH.md §2): the recommender now adds a

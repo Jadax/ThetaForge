@@ -853,7 +853,7 @@ class TradeRecommender:
         width = max(1.0, round(stock_price * 0.01))
         best = None
         for opt in chain:
-            if str(opt.get("type", "")).upper() != ctype:
+            if str(opt.get("option_type") or opt.get("type") or "").upper() != ctype:
                 continue
             expiry = str(opt.get("expiry") or "")
             try:
@@ -881,7 +881,7 @@ class TradeRecommender:
             long_leg = min(
                 (
                     o for o in chain
-                    if str(o.get("type", "")).upper() == ctype
+                    if str(o.get("option_type") or o.get("type") or "").upper() == ctype
                     and str(o.get("expiry") or "") == expiry
                     and float(o.get("strike", 0) or 0) > 0
                     and (float(o["strike"]) > strike if ctype == "CALL" else float(o["strike"]) < strike)
