@@ -850,7 +850,7 @@ class TradeRecommender:
         else:
             return []
         today = _dt.date.today()
-        width = max(1.0, round(stock_price * 0.01))
+        width = max(1.0, round(stock_price * 0.005))
         best = None
         for opt in chain:
             if str(opt.get("option_type") or opt.get("type") or "").upper() != ctype:
