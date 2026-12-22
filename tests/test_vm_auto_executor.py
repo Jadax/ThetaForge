@@ -164,6 +164,20 @@ def _trade(score, pop, risk):
 STATE = {"equity": 1000.0, "available": 1000.0, "open_positions": 0, "open_risk": 0.0}
 
 
+def pytest_configure(config):
+    return None
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _disable_theta_sweep_for_legacy_tests(monkeypatch):
+    """The scheduled theta sweep is tested separately; keep the older
+    notification-routing tests isolated from its extra advisor calls."""
+    monkeypatch.setattr(ex, "THETA_SWEEP_ENABLED", False)
+
+
 def _run(client, monkeypatch):
     monkeypatch.setattr(ex, "is_market_open", lambda c: True)
     monkeypatch.setattr(ex, "run_equity_once", lambda c: 0)
@@ -202,3 +216,48 @@ def test_full_bucket_never_takes_a_trade(monkeypatch):
     client = _RoutingClient(_trade(90, 80, 74.0), _trade(75, 70, 74.0), full)
     [order] = _run(client, monkeypatch)
     assert order["bucket"] == "algo_trader"
+
+
+class _SweepClient:
+    def __init__(self, trade):
+        self.trade = trade
+        self.submitted = []
+        self.decisions = []
+
+    def post(self, url, headers=None, json=None, timeout=None):
+        if url.endswith("/api/advisor/recommend"):
+            return _Resp({"recommendations": [self.trade] if self.trade else [],
+                          "market_context": {"regime": "bearish", "vix": 20}})
+        if url.endswith("/orders/submit-combo"):
+            self.submitted.append(json)
+            resp = _Resp({"status": "Submitted", "limit_price": -0.9})
+            resp.status_code = 200
+            return resp
+        if url.endswith("/executor/decisions"):
+            self.decisions.append(json)
+            return _Resp({"ok": True})
+        return _Resp({})
+
+
+def test_theta_sweep_places_when_no_notifications(monkeypatch):
+    monkeypatch.setattr(ex, "THETA_SWEEP_ENABLED", True)
+    monkeypatch.setattr(ex, "THETA_SWEEP_SYMBOLS", ["SPY"])
+    monkeypatch.setattr(ex, "THETA_SWEEP_INTERVAL_SECONDS", 0)
+    ex._THETA_SWEEP_LAST.clear()
+    client = _SweepClient(_trade(58, 82, 253.0))
+    placed = ex.run_theta_sweep(client, [], [], [])
+    assert placed == 1
+    assert len(client.submitted) == 1 and client.submitted[0]["legs"]
+    assert client.decisions and client.decisions[0]["decisions"][0]["action"] == "placed"
+
+
+def test_theta_sweep_skips_open_and_already_attempted_symbols(monkeypatch):
+    monkeypatch.setattr(ex, "THETA_SWEEP_ENABLED", True)
+    monkeypatch.setattr(ex, "THETA_SWEEP_SYMBOLS", ["SPY"])
+    monkeypatch.setattr(ex, "THETA_SWEEP_INTERVAL_SECONDS", 0)
+    ex._THETA_SWEEP_LAST.clear()
+    client = _SweepClient(_trade(58, 82, 253.0))
+    assert ex.run_theta_sweep(client, [], ["SPY"], []) == 0
+    today = ex.time.strftime("%Y-%m-%d", ex.time.gmtime())
+    records = [{"symbol": "SPY", "asset_class": "options", "submitted_at": today + "T15:00:00Z", "status": "Filled"}]
+    assert ex.run_theta_sweep(client, records, [], []) == 0

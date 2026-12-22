@@ -1,5 +1,14 @@
 # ThetaForge Changelog
 
+## v1.17.48 - 2026-12-22
+
+**Activate the theta sleeve in production: the executor ran `/recommend` only
+for Brain notifications, and the Brain emitted none after Dec 17 (all no_trade
+/ put_debit_spread), so the sleeve never fired. Added a scheduled theta sweep
+in `vm_auto_executor.py`: SPY/QQQ/IWM evaluated directly every 30 min, max one
+entry per symbol per UTC day, open positions block re-entry, decisions posted
+to the executor trail.**
+
 ## v1.17.47 - 2026-12-17
 
 **Theta sleeve fires end-to-end in live /recommend: wing sized to per-trade

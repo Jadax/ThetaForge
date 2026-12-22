@@ -633,6 +633,73 @@ def run_equity_once(client: httpx.Client) -> int:
     return placed
 
 
+# Mechanical theta sleeve sweep (docs/STRATEGY_RESEARCH.md): the Brain
+# notification stream can go silent for days (all no_trade / debit signals),
+# yet the evidence-based income engine should still evaluate its liquid
+# universe on a schedule. Each symbol is asked for a recommendation at most
+# once per THETA_SWEEP_INTERVAL_SECONDS and at most one entry per symbol per
+# UTC day; open option positions block re-entry via held_symbols().
+THETA_SWEEP_ENABLED = os.getenv("THETA_SWEEP_ENABLED", "true").lower() == "true"
+THETA_SWEEP_SYMBOLS = [
+    s.strip().upper() for s in os.getenv("THETA_SWEEP_SYMBOLS", "SPY,QQQ,IWM").split(",")
+    if s.strip()
+]
+THETA_SWEEP_INTERVAL_SECONDS = float(os.getenv("THETA_SWEEP_INTERVAL_SECONDS", "1800"))
+_THETA_SWEEP_LAST: dict[str, float] = {}
+
+
+def run_theta_sweep(
+    client: httpx.Client, records: list[dict[str, Any]],
+    open_option_symbols: list[str], wheel_shares: list[dict[str, Any]],
+) -> int:
+    """Ask the Advisor for a theta-sleeve structure on the sweep universe."""
+    if not THETA_SWEEP_ENABLED:
+        return 0
+    now = time.time()
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    placed = 0
+    decisions: list[dict[str, Any]] = []
+    for symbol in THETA_SWEEP_SYMBOLS:
+        if symbol in open_option_symbols:
+            continue
+        if now - _THETA_SWEEP_LAST.get(symbol, 0.0) < THETA_SWEEP_INTERVAL_SECONDS:
+            continue
+        attempted_today = any(
+            str(r.get("symbol", "")).upper() == symbol
+            and r.get("asset_class") != "equity"
+            and str(r.get("submitted_at") or r.get("adopted_at") or r.get("timestamp") or "")[:10] == today
+            for r in records
+        )
+        if attempted_today:
+            continue
+        _THETA_SWEEP_LAST[symbol] = now
+        try:
+            trade, detail = fetch_recommendation(client, symbol, wheel_shares, None)
+        except Exception as error:
+            logger.info("%s: theta sweep fetch error: %s", symbol, error)
+            continue
+        if trade is None:
+            logger.info("%s: theta sweep no structure (%s)", symbol, str(detail)[:140])
+            decisions.append({
+                "engine": "options", "symbol": symbol, "notification_id": None,
+                "action": "skipped", "detail": ("theta_sweep: " + str(detail))[:300],
+            })
+            continue
+        ok, message = submit_to_bridge(client, trade, None, ALGO_BUCKET, CAPITAL_LIMIT)
+        logger.info("%s: theta sweep %s", symbol, message)
+        decisions.append({
+            "engine": "options", "symbol": symbol, "notification_id": None,
+            "action": "placed" if ok else "bridge_rejected",
+            "detail": ("theta_sweep: " + message)[:300],
+        })
+        if ok:
+            placed += 1
+            open_option_symbols.append(symbol)
+    if decisions:
+        post_decisions(client, decisions)
+    return placed
+
+
 def run_journal_sync() -> None:
     _run_journal_sync(JOURNAL_SYNC_SCRIPT, logger)
 
@@ -716,6 +783,15 @@ def run_once(client: httpx.Client) -> int:
         post_decisions(client, decisions)
     else:
         logger.info("No new actionable notifications")
+
+    try:
+        records = fetch_ledger_orders(client)
+        if records is not None:
+            open_option_symbols = held_symbols(records, "options")
+            wheel_shares = fetch_wheel_share_positions(client, records)
+            placed += run_theta_sweep(client, records, open_option_symbols, wheel_shares)
+    except Exception:
+        logger.exception("Theta sweep failed; continuing")
 
     try:
         placed += run_equity_once(client)
