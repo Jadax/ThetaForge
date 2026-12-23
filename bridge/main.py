@@ -728,7 +728,7 @@ async def _snapshot_tickers(contracts, wait_seconds: float = 2.0):
     """
     assert ib is not None
 
-    async def _attempt(data_type: int) -> list:
+    async def _attempt(data_type: int, wait_seconds: float = wait_seconds) -> list:
         ib.reqMarketDataType(data_type)
         tickers = [ib.reqMktData(c, "", True, False) for c in contracts]
         await asyncio.sleep(wait_seconds)
@@ -737,7 +737,10 @@ async def _snapshot_tickers(contracts, wait_seconds: float = 2.0):
     tickers = await _attempt(1)
     if all((a[0] is not None or a[1] is not None) for a in (_bid_ask_usable(t) for t in tickers)):
         return tickers
-    return await _attempt(3)
+    # Delayed snapshots (SIGNAL_POLICY: no paid IBKR live data) populate on
+    # IBKR's ~10-15 second delayed cadence, not the 2s live one — wait long
+    # enough for the snapshot to arrive before treating the leg as unpriced.
+    return await _attempt(3, wait_seconds=max(wait_seconds * 6.0, 12.0))
 
 
 async def _live_option_tickers(legs: list[OptionQuoteLeg]):
