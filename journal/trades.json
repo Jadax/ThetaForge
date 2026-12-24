@@ -4,12 +4,12 @@
     "handle": "@thetaforge",
     "tagline": "Defined-risk option seller. Recommendations placed, receipts always."
   },
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "account_equity": 25000,
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "349daa8469dc2b6d87569701dc92d9ebcfd192cfb15695b956d01349762cf97b",
+    "ledger_sha": "c5521068073e1e2683ccede79158b98d7b75525782935d988519cc2bf5f9a74c",
     "entries_from_ledger": 87,
     "entries_manual": 0,
     "entries_carried": 10,
@@ -25,7 +25,7 @@
       "closed": 50,
       "wins": 23,
       "realized_pnl": -576.11,
-      "unrealized_pnl": -35.7,
+      "unrealized_pnl": -39.9,
       "equity": null
     },
     "infinity_1k": {
@@ -37,12 +37,12 @@
       "closed": 2,
       "wins": 0,
       "realized_pnl": -16.04,
-      "unrealized_pnl": -5.27,
+      "unrealized_pnl": -5.01,
       "equity": 983.96
     }
   },
   "learning": {
-    "generated_at": "2026-12-23T19:30:50Z",
+    "generated_at": "2026-12-24T13:30:44Z",
     "window_days": 120,
     "closed_learnable": 44,
     "setups": [
@@ -386,9 +386,9 @@
     "symbol": "SPY",
     "since": "2026-10-16",
     "start": 760.77,
-    "last": 732.61,
+    "last": 734.44,
     "as_of": "2026-12-23",
-    "return_pct": -3.7,
+    "return_pct": -3.46,
     "series": [
       [
         "2026-10-16",
@@ -575,8 +575,12 @@
         731.48
       ],
       [
+        "2026-12-22",
+        728.7
+      ],
+      [
         "2026-12-23",
-        732.61
+        734.44
       ]
     ]
   },
@@ -600,7 +604,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-23T15:08:40.372080+00:00",
-        "updated_at": "2026-12-23T19:30:03.054299+00:00"
+        "updated_at": "2026-12-23T20:59:46.592124+00:00"
       },
       "symbol": "IWM",
       "asset_class": "options",
@@ -685,12 +689,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-12-23T19:30:03.054299+00:00",
       "live": {
-        "price": 0.17,
+        "price": 0.215,
         "kind": "spread",
-        "pnl": -1.0,
-        "pnl_pct": -1.2,
-        "r": -0.012,
-        "at": "2026-12-23T19:30:50+00:00"
+        "pnl": -5.5,
+        "pnl_pct": -6.5,
+        "r": -0.065,
+        "at": "2026-12-24T13:30:44+00:00"
       },
       "price_trail": [
         {
@@ -700,6 +704,10 @@
         {
           "at": "2026-12-23T19:30:42+00:00",
           "price": 0.17
+        },
+        {
+          "at": "2026-12-24T13:30:41+00:00",
+          "price": 0.215
         }
       ]
     },
@@ -2076,12 +2084,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-06T15:03:34.148260+00:00",
       "live": {
-        "price": 88.28,
+        "price": 88.37,
         "kind": "stock",
-        "pnl": -5.27,
-        "pnl_pct": -46.7,
-        "r": -0.467,
-        "at": "2026-12-23T19:30:47+00:00"
+        "pnl": -5.01,
+        "pnl_pct": -44.4,
+        "r": -0.444,
+        "at": "2026-12-24T13:30:43+00:00"
       },
       "price_trail": [
         {
@@ -3035,6 +3043,10 @@
         {
           "at": "2026-12-23T19:30:42+00:00",
           "price": 88.285
+        },
+        {
+          "at": "2026-12-24T13:30:41+00:00",
+          "price": 88.37
         }
       ]
     },
@@ -6910,18 +6922,14 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-02T17:31:48.565507+00:00",
       "live": {
-        "price": 6.25,
+        "price": 6.26,
         "kind": "stock",
-        "pnl": -34.7,
-        "pnl_pct": -70.8,
-        "r": -0.708,
-        "at": "2026-12-23T19:30:47+00:00"
+        "pnl": -34.4,
+        "pnl_pct": -70.2,
+        "r": -0.702,
+        "at": "2026-12-24T13:30:43+00:00"
       },
       "price_trail": [
-        {
-          "at": "2026-11-05T19:31:50+00:00",
-          "price": 7.795
-        },
         {
           "at": "2026-11-06T13:31:50+00:00",
           "price": 7.74
@@ -7877,6 +7885,10 @@
         {
           "at": "2026-12-23T19:30:42+00:00",
           "price": 6.245
+        },
+        {
+          "at": "2026-12-24T13:30:41+00:00",
+          "price": 6.26
         }
       ]
     },
