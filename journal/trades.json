@@ -9,7 +9,7 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "e7b1f97db9e418ef583a4d9e8d4e9f9b30960339a8d0c659d2efe49e09e3df34",
+    "ledger_sha": "3f6aa605c166e11f824567333efa7fac284f19cb96956e99bb5f181c67392305",
     "entries_from_ledger": 89,
     "entries_manual": 0,
     "entries_carried": 10,
@@ -25,7 +25,7 @@
       "closed": 50,
       "wins": 23,
       "realized_pnl": -576.11,
-      "unrealized_pnl": -50.3,
+      "unrealized_pnl": -47.6,
       "equity": null
     },
     "infinity_1k": {
@@ -37,12 +37,12 @@
       "closed": 2,
       "wins": 0,
       "realized_pnl": -16.04,
-      "unrealized_pnl": -3.87,
+      "unrealized_pnl": -3.68,
       "equity": 983.96
     }
   },
   "learning": {
-    "generated_at": "2026-12-24T15:31:09Z",
+    "generated_at": "2026-12-24T16:32:22Z",
     "window_days": 120,
     "closed_learnable": 44,
     "setups": [
@@ -386,9 +386,9 @@
     "symbol": "SPY",
     "since": "2026-10-16",
     "start": 760.77,
-    "last": 739.8,
+    "last": 740.36,
     "as_of": "2026-12-24",
-    "return_pct": -2.76,
+    "return_pct": -2.68,
     "series": [
       [
         "2026-10-16",
@@ -584,7 +584,7 @@
       ],
       [
         "2026-12-24",
-        739.8
+        740.36
       ]
     ]
   },
@@ -608,7 +608,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-24T15:06:58.772656+00:00",
-        "updated_at": "2026-12-24T15:30:32.048250+00:00"
+        "updated_at": "2026-12-24T16:31:25.540764+00:00"
       },
       "symbol": "QQQ",
       "asset_class": "options",
@@ -693,12 +693,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-12-24T15:30:32.048250+00:00",
       "live": {
-        "price": 0.34,
+        "price": 0.335,
         "kind": "spread",
-        "pnl": -6.0,
-        "pnl_pct": -2.2,
-        "r": -0.022,
-        "at": "2026-12-24T15:31:09+00:00"
+        "pnl": -5.5,
+        "pnl_pct": -2.0,
+        "r": -0.02,
+        "at": "2026-12-24T16:32:22+00:00"
       },
       "price_trail": [
         {
@@ -708,6 +708,10 @@
         {
           "at": "2026-12-24T15:31:00+00:00",
           "price": 0.34
+        },
+        {
+          "at": "2026-12-24T16:32:13+00:00",
+          "price": 0.335
         }
       ]
     },
@@ -730,7 +734,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-24T15:06:18.100718+00:00",
-        "updated_at": "2026-12-24T15:30:32.048230+00:00"
+        "updated_at": "2026-12-24T16:31:25.540744+00:00"
       },
       "symbol": "SPY",
       "asset_class": "options",
@@ -815,12 +819,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-12-24T15:30:32.048230+00:00",
       "live": {
-        "price": 0.45,
+        "price": 0.44,
         "kind": "spread",
-        "pnl": -4.0,
-        "pnl_pct": -1.1,
-        "r": -0.011,
-        "at": "2026-12-24T15:31:07+00:00"
+        "pnl": -3.0,
+        "pnl_pct": -0.8,
+        "r": -0.008,
+        "at": "2026-12-24T16:32:21+00:00"
       },
       "price_trail": [
         {
@@ -830,6 +834,10 @@
         {
           "at": "2026-12-24T15:31:00+00:00",
           "price": 0.45
+        },
+        {
+          "at": "2026-12-24T16:32:13+00:00",
+          "price": 0.44
         }
       ]
     },
@@ -942,7 +950,7 @@
         "pnl": -5.0,
         "pnl_pct": -6.0,
         "r": -0.06,
-        "at": "2026-12-24T15:31:06+00:00"
+        "at": "2026-12-24T16:32:19+00:00"
       },
       "price_trail": [
         {
@@ -963,6 +971,10 @@
         },
         {
           "at": "2026-12-24T15:31:00+00:00",
+          "price": 0.21
+        },
+        {
+          "at": "2026-12-24T16:32:13+00:00",
           "price": 0.21
         }
       ]
@@ -2340,18 +2352,14 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-06T15:03:34.148260+00:00",
       "live": {
-        "price": 88.75,
+        "price": 88.81,
         "kind": "stock",
-        "pnl": -3.87,
-        "pnl_pct": -34.3,
-        "r": -0.343,
-        "at": "2026-12-24T15:31:05+00:00"
+        "pnl": -3.68,
+        "pnl_pct": -32.6,
+        "r": -0.326,
+        "at": "2026-12-24T16:32:17+00:00"
       },
       "price_trail": [
-        {
-          "at": "2026-11-06T15:30:35+00:00",
-          "price": 90.495
-        },
         {
           "at": "2026-11-06T16:31:50+00:00",
           "price": 90.44
@@ -3307,6 +3315,10 @@
         {
           "at": "2026-12-24T15:31:00+00:00",
           "price": 88.75
+        },
+        {
+          "at": "2026-12-24T16:32:13+00:00",
+          "price": 88.815
         }
       ]
     },
@@ -7182,18 +7194,14 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-02T17:31:48.565507+00:00",
       "live": {
-        "price": 6.21,
+        "price": 6.28,
         "kind": "stock",
-        "pnl": -35.3,
-        "pnl_pct": -72.0,
-        "r": -0.72,
-        "at": "2026-12-24T15:31:05+00:00"
+        "pnl": -34.1,
+        "pnl_pct": -69.6,
+        "r": -0.696,
+        "at": "2026-12-24T16:32:17+00:00"
       },
       "price_trail": [
-        {
-          "at": "2026-11-06T15:30:35+00:00",
-          "price": 7.925
-        },
         {
           "at": "2026-11-06T16:31:50+00:00",
           "price": 7.925
@@ -8149,6 +8157,10 @@
         {
           "at": "2026-12-24T15:31:00+00:00",
           "price": 6.215
+        },
+        {
+          "at": "2026-12-24T16:32:13+00:00",
+          "price": 6.275
         }
       ]
     },
