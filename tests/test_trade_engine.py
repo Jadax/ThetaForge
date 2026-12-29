@@ -1352,3 +1352,47 @@ def test_build_recommendation_sizes_quantity_to_risk_budget():
         risk_per_trade=50.0,
     )
     assert tiny.quantity == 1
+
+
+def test_theta_sleeve_builds_iron_condor_when_trend_neutral():
+    """Neutral tape: sell ~15-delta put + call with ~0.5% wings (defined risk)."""
+    import datetime as dt
+    rec = TradeRecommender()
+    expiry = (dt.date.today() + dt.timedelta(days=35)).isoformat()
+    chain = [
+        {"symbol": "SPY", "expiry": expiry, "strike": 93.0, "type": "PUT", "bid": 0.60, "ask": 0.65,
+         "delta": -0.15, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+        {"symbol": "SPY", "expiry": expiry, "strike": 92.0, "type": "PUT", "bid": 0.35, "ask": 0.40,
+         "delta": -0.11, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+        {"symbol": "SPY", "expiry": expiry, "strike": 107.0, "type": "CALL", "bid": 0.70, "ask": 0.75,
+         "delta": 0.15, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+        {"symbol": "SPY", "expiry": expiry, "strike": 108.0, "type": "CALL", "bid": 0.45, "ask": 0.50,
+         "delta": 0.10, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+    ]
+    nvrp = {"iv": 0.25, "hv_20": 0.20, "iv_rank": 50, "vix": 20, "trend": "neutral"}
+    out = rec._theta_sleeve_candidates("SPY", 100.0, chain, nvrp, {"trend": "neutral"}, 500.0)
+    assert len(out) == 1
+    cand = out[0]
+    assert cand["type"] == "iron_condor" and cand["sleeve"] == "theta_baseline"
+    assert cand["put_short"] == 93.0 and cand["put_long"] == 92.0
+    assert cand["call_short"] == 107.0 and cand["call_long"] == 108.0
+    actions = [leg["action"] for leg in cand["legs"]]
+    assert actions == ["BUY", "SELL", "SELL", "BUY"]
+    assert cand["capital_required"] == pytest.approx(60.0, abs=1e-6)
+    assert cand["max_loss"] if "max_loss" in cand else cand["capital_required"] <= 500.0
+
+
+def test_theta_sleeve_skips_expiry_spanning_earnings():
+    """A single-stock expiry whose life spans the next earnings print is refused."""
+    import datetime as dt
+    rec = TradeRecommender()
+    expiry = (dt.date.today() + dt.timedelta(days=35)).isoformat()
+    chain = [
+        {"symbol": "AAPL", "expiry": expiry, "strike": 105.0, "type": "CALL", "bid": 0.30, "ask": 0.34,
+         "delta": 0.16, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+        {"symbol": "AAPL", "expiry": expiry, "strike": 106.0, "type": "CALL", "bid": 0.04, "ask": 0.05,
+         "delta": 0.10, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+    ]
+    nvrp = {"iv": 0.25, "hv_20": 0.20, "iv_rank": 50, "vix": 20, "trend": "bearish"}
+    assert rec._theta_sleeve_candidates("AAPL", 100.0, chain, nvrp, {"trend": "bearish", "days_to_earnings": 5}) == []
+    assert len(rec._theta_sleeve_candidates("AAPL", 100.0, chain, nvrp, {"trend": "bearish", "days_to_earnings": 40})) == 1

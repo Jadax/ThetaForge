@@ -646,10 +646,14 @@ THETA_SWEEP_ENABLED = os.getenv("THETA_SWEEP_ENABLED", "true").lower() == "true"
 # concurrent defined-risk spreads instead of being capped at three.
 THETA_SWEEP_SYMBOLS = [
     s.strip().upper() for s in os.getenv(
-        "THETA_SWEEP_SYMBOLS", "SPY,QQQ,IWM,DIA,SMH,TLT,GLD,EEM,XLE,XLF"
+        "THETA_SWEEP_SYMBOLS",
+        "SPY,QQQ,IWM,DIA,SMH,TLT,GLD,EEM,XLE,XLF,AAPL,MSFT,NVDA,AMZN,META",
     ).split(",")
     if s.strip()
 ]
+# Cap total concurrent option positions across the sweep (all strategies) so
+# the expanded universe cannot stack unbounded 2%-risk trades on a $25k book.
+THETA_MAX_OPEN_POSITIONS = int(os.getenv("THETA_MAX_OPEN_POSITIONS", "10"))
 THETA_SWEEP_INTERVAL_SECONDS = float(os.getenv("THETA_SWEEP_INTERVAL_SECONDS", "1800"))
 _THETA_SWEEP_LAST: dict[str, float] = {}
 
@@ -665,7 +669,11 @@ def run_theta_sweep(
     today = time.strftime("%Y-%m-%d", time.gmtime())
     placed = 0
     decisions: list[dict[str, Any]] = []
+    if len(open_option_symbols) >= THETA_MAX_OPEN_POSITIONS:
+        return 0
     for symbol in THETA_SWEEP_SYMBOLS:
+        if len(open_option_symbols) >= THETA_MAX_OPEN_POSITIONS:
+            break
         if symbol in open_option_symbols:
             continue
         if now - _THETA_SWEEP_LAST.get(symbol, 0.0) < THETA_SWEEP_INTERVAL_SECONDS:

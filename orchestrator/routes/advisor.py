@@ -1307,6 +1307,14 @@ async def get_recommendations(request: AdvisoryRequest):
             market_data[f"{symbol}_price"] = snapshot["stock_price"]
             option_chains[symbol] = snapshot["option_chain"]
             technical_data[symbol] = snapshot.get("technical_data", {})
+            # Earnings veto for the mechanical sleeve on single stocks: an
+            # expiry that spans the next print is refused (ETFs return None).
+            try:
+                next_earnings = await provider.get_next_earnings_date(symbol)
+                if next_earnings:
+                    technical_data[symbol]["days_to_earnings"] = (next_earnings - date.today()).days
+            except Exception:
+                logger.debug("Earnings date unavailable for %s", symbol)
             # The snapshot already computed directional flow for this symbol;
             # dropping it here (an earlier version hardcoded {}) muted the
             # scorer's flow-confirmation term (±10 of edge) and systematically

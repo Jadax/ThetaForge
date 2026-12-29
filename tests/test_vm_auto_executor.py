@@ -261,3 +261,13 @@ def test_theta_sweep_skips_open_and_already_attempted_symbols(monkeypatch):
     today = ex.time.strftime("%Y-%m-%d", ex.time.gmtime())
     records = [{"symbol": "SPY", "asset_class": "options", "submitted_at": today + "T15:00:00Z", "status": "Filled"}]
     assert ex.run_theta_sweep(client, records, [], []) == 0
+
+
+def test_theta_sweep_respects_max_open_positions(monkeypatch):
+    monkeypatch.setattr(ex, "THETA_SWEEP_ENABLED", True)
+    monkeypatch.setattr(ex, "THETA_SWEEP_SYMBOLS", ["SPY"])
+    monkeypatch.setattr(ex, "THETA_SWEEP_INTERVAL_SECONDS", 0)
+    monkeypatch.setattr(ex, "THETA_MAX_OPEN_POSITIONS", 1)
+    ex._THETA_SWEEP_LAST.clear()
+    client = _SweepClient(_trade(58, 82, 253.0))
+    assert ex.run_theta_sweep(client, [], ["QQQ"], []) == 0

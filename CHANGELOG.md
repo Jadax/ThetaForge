@@ -1,5 +1,25 @@
 # ThetaForge Changelog
 
+## v1.17.50 - 2026-12-29
+
+**Broader strategy coverage: neutral-trend iron condors and single stocks with
+an earnings veto, plus a cap on total concurrent option positions.**
+
+- `agents/trade_engine/recommender.py` — `_theta_condor_candidates()`: on a
+  **neutral** trend the theta sleeve now builds a 30–45 DTE ~15-delta iron
+  condor (~0.5%-of-spot wings, credit ≥ $0.15, OI ≥ 100 per leg, sized to the
+  per-trade risk budget) instead of standing aside. Earnings veto added to
+  the sleeve: an expiry spanning the next print (days-to-earnings ≤ DTE + 2)
+  is refused, which makes single-stock sleeves safe.
+- `orchestrator/routes/advisor.py` — `/recommend` attaches
+  `days_to_earnings` to each symbol's technical context (fail-open when the
+  calendar is unavailable).
+- `deployment/vm_auto_executor.py` — sweep universe adds mega-cap stocks
+  (AAPL, MSFT, NVDA, AMZN, META) to the 10 ETFs → 15 symbols; new
+  `THETA_MAX_OPEN_POSITIONS=10` cap so total concurrent option risk cannot
+  exceed ~10 × 2% of the account.
+- Tests: condor sleeve, earnings veto, position cap; 524 passing.
+
 ## v1.17.49 - 2026-12-29
 
 **Engine tuning toward throughput and risk-budgeted sizing after the Dec 23–24

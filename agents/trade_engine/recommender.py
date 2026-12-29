@@ -837,9 +837,10 @@ class TradeRecommender:
         """Mechanical defined-risk vertical in the trend direction.
 
         Evidence (docs/STRATEGY_RESEARCH.md): 30-45 DTE, ~16-delta short
-        strike (1-SD OTM), width ~1% of spot, executable credit >= 25% of
-        width, both legs OI >= 100. Management (50% take-profit, 2x-credit
-        stop, 21-DTE exit) is already owned by the position manager.
+        strike (1-SD OTM), width ~0.5% of spot sized to the risk budget,
+        executable credit >= $0.10, both legs OI >= 100. A neutral trend
+        routes to the iron-condor variant. Management (50% take-profit,
+        2x-credit stop, 21-DTE exit) is owned by the position manager.
         """
         import datetime as _dt
         if not chain or stock_price <= 0:
@@ -849,9 +850,14 @@ class TradeRecommender:
             ctype, roi_side = "CALL", "call"
         elif trend == "bullish":
             ctype, roi_side = "PUT", "put"
+        elif trend == "neutral":
+            return cls._theta_condor_candidates(
+                symbol, stock_price, chain, nvrp, tech, risk_per_trade,
+            )
         else:
             return []
         today = _dt.date.today()
+        days_to_earnings = tech.get("days_to_earnings")
         width = max(1.0, round(stock_price * 0.005))
         if risk_per_trade:
             # Sleeve must fit the executor's per-trade risk budget
@@ -867,6 +873,8 @@ class TradeRecommender:
             except ValueError:
                 continue
             if not 30 <= dte <= 45:
+                continue
+            if isinstance(days_to_earnings, (int, float)) and 0 <= days_to_earnings <= dte + 2:
                 continue
             strike = float(opt.get("strike", 0) or 0)
             if ctype == "CALL" and strike <= stock_price:
@@ -950,6 +958,159 @@ class TradeRecommender:
             "score": score,
             "nvrp": nvrp,
             "legs": [{**short_leg, "action": "SELL"}, {**long_leg, "action": "BUY"}],
+        }]
+
+    @classmethod
+    def _theta_condor_candidates(
+        cls, symbol, stock_price, chain, nvrp, tech, risk_per_trade=None,
+    ) -> List[Dict[str, Any]]:
+        """Neutral-trend iron condor: 30-45 DTE, ~15-delta put and call
+        shorts, ~0.5%-of-spot wings sized to the per-trade risk budget.
+        Evidence: tastytrade/ThetaBench define-range premium selling — both
+        shorts outside the 1-SD expected move, 50% take-profit / 21-DTE exit.
+        """
+        import datetime as _dt
+        width = max(1.0, round(stock_price * 0.005))
+        if risk_per_trade:
+            width = max(1.0, min(width, math.floor(float(risk_per_trade) / 100.0)))
+        today = _dt.date.today()
+        days_to_earnings = tech.get("days_to_earnings")
+        by_expiry: Dict[tuple, List[Dict[str, Any]]] = {}
+        for opt in chain:
+            ot = str(opt.get("option_type") or opt.get("type") or "").upper()
+            if ot not in ("CALL", "PUT"):
+                continue
+            expiry = str(opt.get("expiry") or "")
+            try:
+                dte = (_dt.date.fromisoformat(expiry[:10]) - today).days
+            except ValueError:
+                continue
+            if 30 <= dte <= 45:
+                by_expiry.setdefault((expiry, dte), []).append(opt)
+
+        def _delta_pct(opt):
+            delta = opt.get("delta")
+            if not isinstance(delta, (int, float)):
+                return None
+            d = abs(float(delta))
+            return d * 100 if d <= 1 else d
+
+        def _pick_short(options, side: str):
+            candidates = []
+            for o in options:
+                d = _delta_pct(o)
+                if d is None or abs(d - 15.0) > 6.0:
+                    continue
+                strike = float(o.get("strike", 0) or 0)
+                if side == "PUT" and not 0 < strike < stock_price:
+                    continue
+                if side == "CALL" and strike <= stock_price:
+                    continue
+                if not cls._has_minimum_open_interest(o, MIN_CREDIT_SPREAD_LEG_OI):
+                    continue
+                if float(o.get("bid", 0) or 0) <= 0:
+                    continue
+                candidates.append((o, d, strike))
+            if not candidates:
+                return None
+            return min(candidates, key=lambda c: (abs(c[1] - 15.0), -float(c[0].get("open_interest", 0) or 0)))
+
+        best = None
+        for (expiry, dte), opts in by_expiry.items():
+            if isinstance(days_to_earnings, (int, float)) and 0 <= days_to_earnings <= dte + 2:
+                continue
+            puts = [o for o in opts if str(o.get("option_type") or o.get("type") or "").upper() == "PUT"]
+            calls = [o for o in opts if str(o.get("option_type") or o.get("type") or "").upper() == "CALL"]
+            ps_pick = _pick_short(puts, "PUT")
+            cs_pick = _pick_short(calls, "CALL")
+            if not ps_pick or not cs_pick:
+                continue
+            put_short, _, put_strike = ps_pick
+            call_short, _, call_strike = cs_pick
+            put_target = put_strike - width
+            if put_target <= 0:
+                continue
+            put_long = min(
+                (o for o in puts if 0 < float(o.get("strike", 0) or 0) < put_strike
+                 and cls._has_minimum_open_interest(o, MIN_CREDIT_SPREAD_LEG_OI)),
+                key=lambda o: abs(float(o.get("strike", 0)) - put_target),
+                default=None,
+            )
+            call_long = min(
+                (o for o in calls if float(o.get("strike", 0) or 0) > call_strike
+                 and cls._has_minimum_open_interest(o, MIN_CREDIT_SPREAD_LEG_OI)),
+                key=lambda o: abs(float(o.get("strike", 0)) - (call_strike + width)),
+                default=None,
+            )
+            if put_long is None or call_long is None:
+                continue
+            put_credit = cls._executable_credit(put_short, put_long)
+            call_credit = cls._executable_credit(call_short, call_long)
+            if put_credit is None or call_credit is None or put_credit <= 0 or call_credit <= 0:
+                continue
+            total_credit = put_credit + call_credit
+            if total_credit < 0.15:
+                continue
+            put_width = put_strike - float(put_long.get("strike", 0))
+            call_width = float(call_long.get("strike", 0)) - call_strike
+            wing = max(put_width, call_width)
+            if wing <= 0:
+                continue
+            max_loss = (wing - total_credit) * 100
+            if max_loss <= 0:
+                continue
+            if risk_per_trade and max_loss > float(risk_per_trade):
+                continue
+            key = (total_credit / wing, -abs(_delta_pct(put_short) - 15.0))
+            if best is None or key > best[0]:
+                best = (key, expiry, dte, put_short, put_long, call_short, call_long,
+                        total_credit, wing, max_loss)
+        if best is None:
+            return []
+        _, expiry, dte, put_short, put_long, call_short, call_long, total_credit, wing, max_loss = best
+        roi = cls().roi_calc.iron_condor_roi(
+            float(put_short["strike"]), float(put_long["strike"]),
+            float(call_short["strike"]), float(call_long["strike"]),
+            total_credit, dte, stock_price, float(nvrp.get("iv", 0.20) or 0.20),
+        )
+        score = cls().scorer.score_strategy(
+            StrategyType.IRON_CONDOR,
+            cls()._strategy_market_context(nvrp, tech),
+            {
+                "iv": nvrp.get("iv", 0.20), "dte": dte,
+                "volume": put_short.get("volume", 0), "open_interest": put_short.get("open_interest", 0),
+                "bid": put_short.get("bid", 0), "ask": put_short.get("ask", 0),
+                "credit": total_credit, "max_profit": total_credit * 100, "max_loss": max_loss,
+                "theta": cls()._theta_per_day([
+                    {**put_short, "action": "SELL"}, {**put_long, "action": "BUY"},
+                    {**call_short, "action": "SELL"}, {**call_long, "action": "BUY"},
+                ]),
+            },
+            tech, {},
+        )
+        return [{
+            "type": "iron_condor",
+            "sleeve": "theta_baseline",
+            "symbol": symbol,
+            "stock_price": stock_price,
+            "put_short": float(put_short["strike"]),
+            "put_long": float(put_long["strike"]),
+            "call_short": float(call_short["strike"]),
+            "call_long": float(call_long["strike"]),
+            "expiry": expiry,
+            "dte": dte,
+            "credit": total_credit,
+            "wing_width": wing,
+            "capital_required": max_loss,
+            "roi": roi,
+            "score": score,
+            "nvrp": nvrp,
+            "legs": [
+                {**put_long, "action": "BUY"},
+                {**put_short, "action": "SELL"},
+                {**call_short, "action": "SELL"},
+                {**call_long, "action": "BUY"},
+            ],
         }]
 
     @classmethod
