@@ -9,7 +9,7 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "a0991bc00303ec924ce4ce5ffe14a6fcf1f24808508a75e7a2a587bb4325ea2d",
+    "ledger_sha": "fc09c7fc5b92109ef61ddd146180d5f0e58cf91b987f6964c035010f13186302",
     "entries_from_ledger": 89,
     "entries_manual": 0,
     "entries_carried": 10,
@@ -42,7 +42,7 @@
     }
   },
   "learning": {
-    "generated_at": "2026-12-29T14:31:50Z",
+    "generated_at": "2026-12-29T14:36:24Z",
     "window_days": 120,
     "closed_learnable": 44,
     "setups": [
@@ -616,7 +616,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-24T15:06:58.772656+00:00",
-        "updated_at": "2026-12-24T17:59:34.506473+00:00"
+        "updated_at": "2026-12-29T14:35:01.964966+00:00"
       },
       "symbol": "QQQ",
       "asset_class": "options",
