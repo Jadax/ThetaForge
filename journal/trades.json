@@ -9,8 +9,8 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "34ae847685f151d59ea8cf2e697366da85dd2cd30b55cb1a6642f619a77cca13",
-    "entries_from_ledger": 92,
+    "ledger_sha": "93c7896584d19592b2733d4fb1735eb4e93c453f18871f78b9e9fa92f48e072e",
+    "entries_from_ledger": 93,
     "entries_manual": 0,
     "entries_carried": 10,
     "prior_ledger_sha": "8a8d21fa65547ead68f9dddfcbec7674da9055b9f8dcfb891d649163eb910ef8"
@@ -21,11 +21,11 @@
       "starting_capital": null,
       "deployable_capital": 5000.0,
       "trades": 57,
-      "open": 7,
-      "closed": 50,
+      "open": 6,
+      "closed": 51,
       "wins": 23,
-      "realized_pnl": -576.11,
-      "unrealized_pnl": -112.5,
+      "realized_pnl": -591.11,
+      "unrealized_pnl": -77.5,
       "equity": null
     },
     "infinity_1k": {
@@ -42,9 +42,9 @@
     }
   },
   "learning": {
-    "generated_at": "2026-12-29T15:30:32Z",
+    "generated_at": "2026-12-29T15:34:03Z",
     "window_days": 120,
-    "closed_learnable": 44,
+    "closed_learnable": 45,
     "setups": [
       {
         "when": {
@@ -193,11 +193,11 @@
           "asset": "options",
           "strategy": "bear_call_credit"
         },
-        "n": 3,
-        "mean_units": 0.501,
-        "se": 0.184,
-        "win_rate": 100.0,
-        "win_rate_shrunk": 71.4
+        "n": 4,
+        "mean_units": 0.265,
+        "se": 0.269,
+        "win_rate": 75.0,
+        "win_rate_shrunk": 62.5
       },
       {
         "when": {
@@ -217,11 +217,11 @@
           "strategy": "bear_call_credit",
           "trend": "neutral"
         },
-        "n": 3,
-        "mean_units": 0.501,
-        "se": 0.184,
-        "win_rate": 100.0,
-        "win_rate_shrunk": 71.4
+        "n": 4,
+        "mean_units": 0.265,
+        "se": 0.269,
+        "win_rate": 75.0,
+        "win_rate_shrunk": 62.5
       },
       {
         "when": {
@@ -598,6 +598,153 @@
   },
   "trades": [
     {
+      "id": "fc2cf016-5e7e-46a9-a27d-c3a35b21ff26",
+      "source_id": "fc2cf016-5e7e-46a9-a27d-c3a35b21ff26",
+      "source": "ledger",
+      "ledger_ref": "fc2cf016-5e7e-46a9-a27d-c3a35b21ff26",
+      "order": {
+        "status": "Filled",
+        "filled": 2.0,
+        "remaining": 0.0,
+        "average_fill_price": -0.23,
+        "limit_price": -0.17,
+        "net_credit": 0.17,
+        "cost_to_close": null,
+        "realized_pnl": null,
+        "reason": null,
+        "quantity": 2,
+        "multiplier": 100,
+        "sec_type": "OPT",
+        "submitted_at": "2026-12-29T15:14:01.527545+00:00",
+        "updated_at": "2026-12-29T15:33:40.117834+00:00"
+      },
+      "symbol": "GLD",
+      "asset_class": "options",
+      "instrument_type": "option",
+      "shares": null,
+      "opened": "2026-12-29",
+      "closed": "2026-12-29",
+      "status": "closed",
+      "strategy": "bear_call_credit",
+      "bucket": "algo_trader",
+      "legs": [
+        {
+          "action": "SELL",
+          "type": "CALL",
+          "strike": 350.0,
+          "expiry": "2027-01-29",
+          "dte": 31
+        },
+        {
+          "action": "BUY",
+          "type": "CALL",
+          "strike": 352.0,
+          "expiry": "2027-01-29",
+          "dte": 31
+        }
+      ],
+      "entry_ivr": 18.1,
+      "expected_move_pct": null,
+      "dte_at_entry": 31,
+      "entry_price": -0.23,
+      "stop_price": null,
+      "target_price": null,
+      "capital_at_risk": 366.0,
+      "max_profit": 34.0,
+      "net_pnl": -15.0,
+      "net_pnl_pct": -0.041,
+      "conditions": {
+        "engine": "options",
+        "captured_at": "2026-12-29",
+        "regime": "neutral",
+        "vix": 15.45,
+        "iv_rank": 18.1,
+        "expected_move_pct": 0.0,
+        "composite_score": 60.7,
+        "confidence_score": 41.9,
+        "pop": 83.3,
+        "edge_pct": 0.0,
+        "reasoning": "Composite score: 60.7/100 | Win rate: 60.7% | Excellent annualized return: 94.2%",
+        "entry_rules": {
+          "preferred_dte": "31 DTE",
+          "entry_time": "Anytime",
+          "limit_order": true,
+          "fill_target": "Mid-price or better",
+          "max_slippage": "5% of credit/debit"
+        },
+        "exit_rules": {
+          "profit_target": "Close at 50% of max profit ($0.08 credit collected)",
+          "stop_loss": "Close at 2-3x credit received",
+          "time_exit": "Close at 10 DTE remaining",
+          "close_rule": "Whichever comes first: profit target, 21 DTE, or hard stop",
+          "max_loss_exit": "Close immediately if max loss hit",
+          "hold_to_expiry": "Only if <5 DTE, far OTM, and 80%+ of premium captured",
+          "roll_rules": "Roll out in time if tested, never roll for a loss",
+          "adjustment": "If short strike tested, roll up/down the tested side"
+        },
+        "trend": null,
+        "signal": null,
+        "brain_score": null,
+        "eff_iv_rank": null,
+        "iv_hv_ratio": null,
+        "short_strike_otm_pct": 6.93
+      },
+      "management_plan": {
+        "target": "take profit at 50% of max credit",
+        "stop": "roll the tested side at 2x the original credit",
+        "time": "manage/close at 21 DTE",
+        "event": "close before earnings if within 7 days"
+      },
+      "reason": "Bear Call Credit on GLD, placed on the paper account from the ThetaForge recommendation.",
+      "research": [],
+      "tags": [],
+      "exit_note": "Auto-closed at the 2x-credit loss stop.",
+      "timestamp": "2026-12-29T15:33:40.117853+00:00",
+      "live": {
+        "price": 0.345,
+        "kind": "spread",
+        "pnl": -35.0,
+        "pnl_pct": -9.6,
+        "r": -0.096,
+        "at": "2026-12-29T15:30:30+00:00"
+      },
+      "price_trail": [
+        {
+          "at": "2026-12-29",
+          "price": 0.17
+        },
+        {
+          "at": "2026-12-29T15:30:20+00:00",
+          "price": 0.345
+        }
+      ],
+      "close_order": {
+        "status": "Submitted",
+        "filled": 1.0,
+        "remaining": 1.0,
+        "average_fill_price": 0.32,
+        "limit_price": 0.47,
+        "net_credit": -0.47,
+        "cost_to_close": 0.47,
+        "realized_pnl": -15.0,
+        "reason": "close_loss",
+        "quantity": 2,
+        "multiplier": 100,
+        "sec_type": null,
+        "submitted_at": "2026-12-29T15:33:35.538667+00:00",
+        "updated_at": "2026-12-29T15:33:40.117853+00:00"
+      },
+      "review": {
+        "verdict": "loss",
+        "drivers": [
+          "exit: close loss",
+          "outcome -0.44 x credit"
+        ],
+        "lesson": "The underlying moved through the short strike; premium did not cover the move.",
+        "units": -0.441
+      }
+    },
+    {
       "id": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
       "source_id": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
       "source": "ledger",
@@ -616,7 +763,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-29T15:16:26.336455+00:00",
-        "updated_at": "2026-12-29T15:29:39.959966+00:00"
+        "updated_at": "2026-12-29T15:33:40.117847+00:00"
       },
       "symbol": "AMZN",
       "asset_class": "options",
@@ -738,7 +885,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-29T15:15:58.175758+00:00",
-        "updated_at": "2026-12-29T15:29:39.959959+00:00"
+        "updated_at": "2026-12-29T15:33:40.117842+00:00"
       },
       "symbol": "NVDA",
       "asset_class": "options",
@@ -838,128 +985,6 @@
         {
           "at": "2026-12-29T15:30:20+00:00",
           "price": 0.765
-        }
-      ]
-    },
-    {
-      "id": "fc2cf016-5e7e-46a9-a27d-c3a35b21ff26",
-      "source_id": "fc2cf016-5e7e-46a9-a27d-c3a35b21ff26",
-      "source": "ledger",
-      "ledger_ref": "fc2cf016-5e7e-46a9-a27d-c3a35b21ff26",
-      "order": {
-        "status": "Filled",
-        "filled": 2.0,
-        "remaining": 0.0,
-        "average_fill_price": -0.23,
-        "limit_price": -0.17,
-        "net_credit": 0.17,
-        "cost_to_close": null,
-        "realized_pnl": null,
-        "reason": null,
-        "quantity": 2,
-        "multiplier": 100,
-        "sec_type": "OPT",
-        "submitted_at": "2026-12-29T15:14:01.527545+00:00",
-        "updated_at": "2026-12-29T15:29:39.959951+00:00"
-      },
-      "symbol": "GLD",
-      "asset_class": "options",
-      "instrument_type": "option",
-      "shares": null,
-      "opened": "2026-12-29",
-      "closed": null,
-      "status": "open",
-      "strategy": "bear_call_credit",
-      "bucket": "algo_trader",
-      "legs": [
-        {
-          "action": "SELL",
-          "type": "CALL",
-          "strike": 350.0,
-          "expiry": "2027-01-29",
-          "dte": 31
-        },
-        {
-          "action": "BUY",
-          "type": "CALL",
-          "strike": 352.0,
-          "expiry": "2027-01-29",
-          "dte": 31
-        }
-      ],
-      "entry_ivr": 18.1,
-      "expected_move_pct": null,
-      "dte_at_entry": 31,
-      "entry_price": -0.23,
-      "stop_price": null,
-      "target_price": null,
-      "capital_at_risk": 366.0,
-      "max_profit": 34.0,
-      "net_pnl": 0.0,
-      "net_pnl_pct": 0.0,
-      "conditions": {
-        "engine": "options",
-        "captured_at": "2026-12-29",
-        "regime": "neutral",
-        "vix": 15.45,
-        "iv_rank": 18.1,
-        "expected_move_pct": 0.0,
-        "composite_score": 60.7,
-        "confidence_score": 41.9,
-        "pop": 83.3,
-        "edge_pct": 0.0,
-        "reasoning": "Composite score: 60.7/100 | Win rate: 60.7% | Excellent annualized return: 94.2%",
-        "entry_rules": {
-          "preferred_dte": "31 DTE",
-          "entry_time": "Anytime",
-          "limit_order": true,
-          "fill_target": "Mid-price or better",
-          "max_slippage": "5% of credit/debit"
-        },
-        "exit_rules": {
-          "profit_target": "Close at 50% of max profit ($0.08 credit collected)",
-          "stop_loss": "Close at 2-3x credit received",
-          "time_exit": "Close at 10 DTE remaining",
-          "close_rule": "Whichever comes first: profit target, 21 DTE, or hard stop",
-          "max_loss_exit": "Close immediately if max loss hit",
-          "hold_to_expiry": "Only if <5 DTE, far OTM, and 80%+ of premium captured",
-          "roll_rules": "Roll out in time if tested, never roll for a loss",
-          "adjustment": "If short strike tested, roll up/down the tested side"
-        },
-        "trend": null,
-        "signal": null,
-        "brain_score": null,
-        "eff_iv_rank": null,
-        "iv_hv_ratio": null,
-        "short_strike_otm_pct": 6.93
-      },
-      "management_plan": {
-        "target": "take profit at 50% of max credit",
-        "stop": "roll the tested side at 2x the original credit",
-        "time": "manage/close at 21 DTE",
-        "event": "close before earnings if within 7 days"
-      },
-      "reason": "Bear Call Credit on GLD, placed on the paper account from the ThetaForge recommendation.",
-      "research": [],
-      "tags": [],
-      "exit_note": "Open \u00b7 monitoring the position.",
-      "timestamp": "2026-12-29T15:16:26.330725+00:00",
-      "live": {
-        "price": 0.345,
-        "kind": "spread",
-        "pnl": -35.0,
-        "pnl_pct": -9.6,
-        "r": -0.096,
-        "at": "2026-12-29T15:30:30+00:00"
-      },
-      "price_trail": [
-        {
-          "at": "2026-12-29",
-          "price": 0.17
-        },
-        {
-          "at": "2026-12-29T15:30:20+00:00",
-          "price": 0.345
         }
       ]
     },
