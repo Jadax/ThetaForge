@@ -9,8 +9,8 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "c14cff58678e9fb883a106732b93f98b57d9303273028093eb15b7749b015a15",
-    "entries_from_ledger": 90,
+    "ledger_sha": "34ae847685f151d59ea8cf2e697366da85dd2cd30b55cb1a6642f619a77cca13",
+    "entries_from_ledger": 92,
     "entries_manual": 0,
     "entries_carried": 10,
     "prior_ledger_sha": "8a8d21fa65547ead68f9dddfcbec7674da9055b9f8dcfb891d649163eb910ef8"
@@ -20,12 +20,12 @@
       "label": "Algo Trader",
       "starting_capital": null,
       "deployable_capital": 5000.0,
-      "trades": 55,
-      "open": 5,
+      "trades": 57,
+      "open": 7,
       "closed": 50,
       "wins": 23,
       "realized_pnl": -576.11,
-      "unrealized_pnl": -95.72,
+      "unrealized_pnl": -112.5,
       "equity": null
     },
     "infinity_1k": {
@@ -37,12 +37,12 @@
       "closed": 2,
       "wins": 0,
       "realized_pnl": -16.04,
-      "unrealized_pnl": -3.09,
+      "unrealized_pnl": -3.75,
       "equity": 983.96
     }
   },
   "learning": {
-    "generated_at": "2026-12-29T15:16:42Z",
+    "generated_at": "2026-12-29T15:30:32Z",
     "window_days": 120,
     "closed_learnable": 44,
     "setups": [
@@ -386,9 +386,9 @@
     "symbol": "SPY",
     "since": "2026-10-16",
     "start": 760.77,
-    "last": 738.39,
+    "last": 737.38,
     "as_of": "2026-12-29",
-    "return_pct": -2.94,
+    "return_pct": -3.07,
     "series": [
       [
         "2026-10-16",
@@ -592,11 +592,255 @@
       ],
       [
         "2026-12-29",
-        738.39
+        737.38
       ]
     ]
   },
   "trades": [
+    {
+      "id": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
+      "source_id": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
+      "source": "ledger",
+      "ledger_ref": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
+      "order": {
+        "status": "Filled",
+        "filled": 1.0,
+        "remaining": 0.0,
+        "average_fill_price": -0.66,
+        "limit_price": -0.56,
+        "net_credit": 0.56,
+        "cost_to_close": null,
+        "realized_pnl": null,
+        "reason": null,
+        "quantity": 1,
+        "multiplier": 100,
+        "sec_type": "OPT",
+        "submitted_at": "2026-12-29T15:16:26.336455+00:00",
+        "updated_at": "2026-12-29T15:29:39.959966+00:00"
+      },
+      "symbol": "AMZN",
+      "asset_class": "options",
+      "instrument_type": "option",
+      "shares": null,
+      "opened": "2026-12-29",
+      "closed": null,
+      "status": "open",
+      "strategy": "bull_put_credit",
+      "bucket": "algo_trader",
+      "legs": [
+        {
+          "action": "SELL",
+          "type": "PUT",
+          "strike": 255.0,
+          "expiry": "2027-01-29",
+          "dte": 31
+        },
+        {
+          "action": "BUY",
+          "type": "PUT",
+          "strike": 250.0,
+          "expiry": "2027-01-29",
+          "dte": 31
+        }
+      ],
+      "entry_ivr": 8.0,
+      "expected_move_pct": null,
+      "dte_at_entry": 31,
+      "entry_price": -0.66,
+      "stop_price": null,
+      "target_price": null,
+      "capital_at_risk": 444.0,
+      "max_profit": 56.0,
+      "net_pnl": 0.0,
+      "net_pnl_pct": 0.0,
+      "conditions": {
+        "engine": "options",
+        "captured_at": "2026-12-29",
+        "regime": "neutral",
+        "vix": 15.6,
+        "iv_rank": 8.0,
+        "expected_move_pct": 0.0,
+        "composite_score": 67.8,
+        "confidence_score": 62.4,
+        "pop": 74.3,
+        "edge_pct": 0.0,
+        "reasoning": "Composite score: 67.8/100 | Win rate: 69.8% | Excellent annualized return: 131.9%",
+        "entry_rules": {
+          "preferred_dte": "31 DTE",
+          "entry_time": "Anytime",
+          "limit_order": true,
+          "fill_target": "Mid-price or better",
+          "max_slippage": "5% of credit/debit"
+        },
+        "exit_rules": {
+          "profit_target": "Close at 50% of max profit ($0.28 credit collected)",
+          "stop_loss": "Close at 2-3x credit received",
+          "time_exit": "Close at 10 DTE remaining",
+          "close_rule": "Whichever comes first: profit target, 21 DTE, or hard stop",
+          "max_loss_exit": "Close immediately if max loss hit",
+          "hold_to_expiry": "Only if <5 DTE, far OTM, and 80%+ of premium captured",
+          "roll_rules": "Roll out in time if tested, never roll for a loss",
+          "adjustment": "If short strike tested, roll up/down the tested side"
+        },
+        "trend": null,
+        "signal": null,
+        "brain_score": null,
+        "eff_iv_rank": null,
+        "iv_hv_ratio": null,
+        "short_strike_otm_pct": 6.73
+      },
+      "management_plan": {
+        "target": "take profit at 50% of max credit",
+        "stop": "roll the tested side at 2x the original credit",
+        "time": "manage/close at 21 DTE",
+        "event": "close before earnings if within 7 days"
+      },
+      "reason": "Bull Put Credit on AMZN, placed on the paper account from the ThetaForge recommendation.",
+      "research": [],
+      "tags": [],
+      "exit_note": "Open \u00b7 monitoring the position.",
+      "timestamp": "2026-12-29T15:29:39.959966+00:00",
+      "live": {
+        "price": 0.795,
+        "kind": "spread",
+        "pnl": -23.5,
+        "pnl_pct": -5.3,
+        "r": -0.053,
+        "at": "2026-12-29T15:30:32+00:00"
+      },
+      "price_trail": [
+        {
+          "at": "2026-12-29",
+          "price": 0.56
+        },
+        {
+          "at": "2026-12-29T15:30:20+00:00",
+          "price": 0.795
+        }
+      ]
+    },
+    {
+      "id": "0197b2a9-94f9-4c05-9368-8f2164ecfba3",
+      "source_id": "0197b2a9-94f9-4c05-9368-8f2164ecfba3",
+      "source": "ledger",
+      "ledger_ref": "0197b2a9-94f9-4c05-9368-8f2164ecfba3",
+      "order": {
+        "status": "Filled",
+        "filled": 1.0,
+        "remaining": 0.0,
+        "average_fill_price": -0.69,
+        "limit_price": -0.69,
+        "net_credit": 0.69,
+        "cost_to_close": null,
+        "realized_pnl": null,
+        "reason": null,
+        "quantity": 1,
+        "multiplier": 100,
+        "sec_type": "OPT",
+        "submitted_at": "2026-12-29T15:15:58.175758+00:00",
+        "updated_at": "2026-12-29T15:29:39.959959+00:00"
+      },
+      "symbol": "NVDA",
+      "asset_class": "options",
+      "instrument_type": "option",
+      "shares": null,
+      "opened": "2026-12-29",
+      "closed": null,
+      "status": "open",
+      "strategy": "bull_put_credit",
+      "bucket": "algo_trader",
+      "legs": [
+        {
+          "action": "SELL",
+          "type": "PUT",
+          "strike": 125.0,
+          "expiry": "2027-01-29",
+          "dte": 31
+        },
+        {
+          "action": "BUY",
+          "type": "PUT",
+          "strike": 120.0,
+          "expiry": "2027-01-29",
+          "dte": 31
+        }
+      ],
+      "entry_ivr": 17.9,
+      "expected_move_pct": null,
+      "dte_at_entry": 31,
+      "entry_price": -0.69,
+      "stop_price": null,
+      "target_price": null,
+      "capital_at_risk": 431.0,
+      "max_profit": 69.0,
+      "net_pnl": 0.0,
+      "net_pnl_pct": 0.0,
+      "conditions": {
+        "engine": "options",
+        "captured_at": "2026-12-29",
+        "regime": "neutral",
+        "vix": 15.56,
+        "iv_rank": 17.9,
+        "expected_move_pct": 0.0,
+        "composite_score": 57.7,
+        "confidence_score": 15.4,
+        "pop": 80.6,
+        "edge_pct": 0.0,
+        "reasoning": "Strong liquidity ensures clean fills | Composite score: 57.7/100 | Win rate: 59.3% | Excellent annualized return: 162.5%",
+        "entry_rules": {
+          "preferred_dte": "31 DTE",
+          "entry_time": "Anytime",
+          "limit_order": true,
+          "fill_target": "Mid-price or better",
+          "max_slippage": "5% of credit/debit"
+        },
+        "exit_rules": {
+          "profit_target": "Close at 50% of max profit ($0.34 credit collected)",
+          "stop_loss": "Close at 2-3x credit received",
+          "time_exit": "Close at 10 DTE remaining",
+          "close_rule": "Whichever comes first: profit target, 21 DTE, or hard stop",
+          "max_loss_exit": "Close immediately if max loss hit",
+          "hold_to_expiry": "Only if <5 DTE, far OTM, and 80%+ of premium captured",
+          "roll_rules": "Roll out in time if tested, never roll for a loss",
+          "adjustment": "If short strike tested, roll up/down the tested side"
+        },
+        "trend": null,
+        "signal": null,
+        "brain_score": null,
+        "eff_iv_rank": null,
+        "iv_hv_ratio": null,
+        "short_strike_otm_pct": 11.98
+      },
+      "management_plan": {
+        "target": "take profit at 50% of max credit",
+        "stop": "roll the tested side at 2x the original credit",
+        "time": "manage/close at 21 DTE",
+        "event": "close before earnings if within 7 days"
+      },
+      "reason": "Bull Put Credit on NVDA, placed on the paper account from the ThetaForge recommendation.",
+      "research": [],
+      "tags": [],
+      "exit_note": "Open \u00b7 monitoring the position.",
+      "timestamp": "2026-12-29T15:29:39.959959+00:00",
+      "live": {
+        "price": 0.765,
+        "kind": "spread",
+        "pnl": -7.5,
+        "pnl_pct": -1.7,
+        "r": -0.017,
+        "at": "2026-12-29T15:30:31+00:00"
+      },
+      "price_trail": [
+        {
+          "at": "2026-12-29",
+          "price": 0.69
+        },
+        {
+          "at": "2026-12-29T15:30:20+00:00",
+          "price": 0.765
+        }
+      ]
+    },
     {
       "id": "fc2cf016-5e7e-46a9-a27d-c3a35b21ff26",
       "source_id": "fc2cf016-5e7e-46a9-a27d-c3a35b21ff26",
@@ -616,7 +860,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-29T15:14:01.527545+00:00",
-        "updated_at": "2026-12-29T15:16:26.330725+00:00"
+        "updated_at": "2026-12-29T15:29:39.959951+00:00"
       },
       "symbol": "GLD",
       "asset_class": "options",
@@ -699,7 +943,25 @@
       "research": [],
       "tags": [],
       "exit_note": "Open \u00b7 monitoring the position.",
-      "timestamp": "2026-12-29T15:16:26.330725+00:00"
+      "timestamp": "2026-12-29T15:16:26.330725+00:00",
+      "live": {
+        "price": 0.345,
+        "kind": "spread",
+        "pnl": -35.0,
+        "pnl_pct": -9.6,
+        "r": -0.096,
+        "at": "2026-12-29T15:30:30+00:00"
+      },
+      "price_trail": [
+        {
+          "at": "2026-12-29",
+          "price": 0.17
+        },
+        {
+          "at": "2026-12-29T15:30:20+00:00",
+          "price": 0.345
+        }
+      ]
     },
     {
       "id": "09b6a2fa-c160-4121-b864-fc04738561e6",
@@ -805,12 +1067,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-12-24T15:30:32.048250+00:00",
       "live": {
-        "price": 0.87,
+        "price": 0.365,
         "kind": "spread",
-        "pnl": -59.0,
-        "pnl_pct": -21.7,
-        "r": -0.217,
-        "at": "2026-12-29T14:31:50+00:00"
+        "pnl": -8.5,
+        "pnl_pct": -3.1,
+        "r": -0.031,
+        "at": "2026-12-29T15:30:29+00:00"
       },
       "price_trail": [
         {
@@ -900,6 +1162,10 @@
         {
           "at": "2026-12-29T14:31:44+00:00",
           "price": 0.87
+        },
+        {
+          "at": "2026-12-29T15:30:20+00:00",
+          "price": 0.365
         }
       ]
     },
@@ -1007,12 +1273,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-12-24T15:30:32.048230+00:00",
       "live": {
-        "price": 0.445,
+        "price": 0.475,
         "kind": "spread",
-        "pnl": -3.5,
-        "pnl_pct": -1.0,
-        "r": -0.01,
-        "at": "2026-12-29T14:31:49+00:00"
+        "pnl": -6.5,
+        "pnl_pct": -1.8,
+        "r": -0.018,
+        "at": "2026-12-29T15:30:29+00:00"
       },
       "price_trail": [
         {
@@ -1102,6 +1368,10 @@
         {
           "at": "2026-12-29T14:31:44+00:00",
           "price": 0.445
+        },
+        {
+          "at": "2026-12-29T15:30:20+00:00",
+          "price": 0.475
         }
       ]
     },
@@ -1209,12 +1479,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-12-23T19:30:03.054299+00:00",
       "live": {
-        "price": 0.15,
+        "price": 0.145,
         "kind": "spread",
-        "pnl": 1.0,
-        "pnl_pct": 1.2,
-        "r": 0.012,
-        "at": "2026-12-29T14:31:48+00:00"
+        "pnl": 1.5,
+        "pnl_pct": 1.8,
+        "r": 0.018,
+        "at": "2026-12-29T15:30:27+00:00"
       },
       "price_trail": [
         {
@@ -1316,6 +1586,10 @@
         {
           "at": "2026-12-29T14:31:44+00:00",
           "price": 0.15
+        },
+        {
+          "at": "2026-12-29T15:30:20+00:00",
+          "price": 0.145
         }
       ]
     },
@@ -2692,18 +2966,14 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-06T15:03:34.148260+00:00",
       "live": {
-        "price": 89.01,
+        "price": 88.79,
         "kind": "stock",
-        "pnl": -3.09,
-        "pnl_pct": -27.4,
-        "r": -0.274,
-        "at": "2026-12-29T14:31:46+00:00"
+        "pnl": -3.75,
+        "pnl_pct": -33.2,
+        "r": -0.332,
+        "at": "2026-12-29T15:30:25+00:00"
       },
       "price_trail": [
-        {
-          "at": "2026-11-11T14:31:28+00:00",
-          "price": 90.595
-        },
         {
           "at": "2026-11-11T15:30:20+00:00",
           "price": 90.61
@@ -3659,6 +3929,10 @@
         {
           "at": "2026-12-29T14:31:44+00:00",
           "price": 89.01
+        },
+        {
+          "at": "2026-12-29T15:30:20+00:00",
+          "price": 88.79
         }
       ]
     },
@@ -7534,18 +7808,14 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-02T17:31:48.565507+00:00",
       "live": {
-        "price": 6.27,
+        "price": 6.33,
         "kind": "stock",
-        "pnl": -34.22,
-        "pnl_pct": -69.8,
-        "r": -0.698,
-        "at": "2026-12-29T14:31:46+00:00"
+        "pnl": -33.0,
+        "pnl_pct": -67.3,
+        "r": -0.673,
+        "at": "2026-12-29T15:30:25+00:00"
       },
       "price_trail": [
-        {
-          "at": "2026-11-11T14:31:28+00:00",
-          "price": 8.055
-        },
         {
           "at": "2026-11-11T15:30:20+00:00",
           "price": 8.05
@@ -8501,6 +8771,10 @@
         {
           "at": "2026-12-29T14:31:44+00:00",
           "price": 6.269
+        },
+        {
+          "at": "2026-12-29T15:30:20+00:00",
+          "price": 6.33
         }
       ]
     },
