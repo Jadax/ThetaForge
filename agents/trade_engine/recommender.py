@@ -525,10 +525,12 @@ class TradeRecommender:
         recommendations = []
         total_deployed = 0
         for cand in selected:
-            rec = self._build_recommendation(cand, regime, market_data, volatility_data)
+            rec = self._build_recommendation(
+                cand, regime, market_data, volatility_data, risk_per_trade=risk_per_trade,
+            )
             if rec:
                 recommendations.append(rec)
-                total_deployed += rec.capital_required
+                total_deployed += rec.capital_required * rec.quantity
 
         # Step 8: Generate warnings
         warnings = self._generate_warnings(account, portfolio_greeks, recommendations)
@@ -1896,6 +1898,7 @@ class TradeRecommender:
         regime: MarketRegime,
         market_data: Dict,
         volatility_data: Dict,
+        risk_per_trade: Optional[float] = None,
     ) -> Optional[TradeRecommendation]:
         """Convert a scored candidate into a full TradeRecommendation."""
         rec_id = f"TF-{uuid.uuid4().hex[:8].upper()}"
@@ -1978,6 +1981,15 @@ class TradeRecommender:
         max_profit = candidate.get("max_profit", roi_data.get("max_profit", 0))
         max_loss = candidate.get("max_loss", roi_data.get("max_loss", 0))
         annualized = roi_data.get("annualized_return_pct", 0)
+        # Size contracts to the per-trade risk budget instead of always 1:
+        # a $500 risk budget on an $84-max-loss IWM spread should carry 5
+        # contracts, not 1 (the old hardcoded quantity=1 left 85% of the risk
+        # budget unused and made every "income" trade $16-$40). Cap at the
+        # Bridge's 10-lot order limit.
+        quantity = 1
+        max_loss_per_contract = float(max_loss or 0)
+        if risk_per_trade and max_loss_per_contract > 0:
+            quantity = max(1, min(10, int(float(risk_per_trade) // max_loss_per_contract)))
         expected_value = self._structure_expected_value(candidate, roi_data)
         # Option Alpha's Alpha: expected value per dollar of defined risk.
         alpha = round(expected_value / max_loss, 4) if max_loss and max_loss > 0 else 0.0
@@ -1988,7 +2000,7 @@ class TradeRecommender:
             symbol=symbol,
             underlying_price=candidate.get("stock_price", 0),
             legs=legs,
-            quantity=1,
+            quantity=quantity,
             # Single-leg sales (CSP/CC) carry their credit as "premium".
             net_credit=candidate.get("credit", candidate.get("premium", 0)),
             net_debit=candidate.get("debit", 0),

@@ -47,7 +47,7 @@ The loop optimizes expectancy per unit of risk, which is what compounds.
 | Bucket | Id | Capital | Sizing | Takes |
 | --- | --- | --- | --- | --- |
 | Algo Trader | `algo_trader` | executor `CAPITAL_LIMIT` (weekly reservation) | recommender defaults (2% options, 1% stocks) | every qualifying alert not taken below |
-| $1000 to Infinity | `infinity_1k` | $1,000 + its own realized P&L (compounds) | `INFINITY_RISK_PCT` 10% options / 5% stocks, of bucket equity | top setups only: options composite ≥ 78 and POP ≥ 70; stocks score ≥ 80; ≤ 5 open; risk ≤ available |
+| $1000 to Infinity | `infinity_1k` | $1,000 + its own realized P&L (compounds) | `INFINITY_RISK_PCT` 10% options / 5% stocks, of bucket equity | top setups only: options composite ≥ 72 and POP ≥ 65; stocks score ≥ 80; ≤ 5 open; risk ≤ available |
 
 - One paper account, one ledger, one Advisor, one Bridge. Every ledger record
   carries `bucket`, and close records inherit it.

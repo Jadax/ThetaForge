@@ -1,5 +1,23 @@
 # ThetaForge Changelog
 
+## v1.17.49 - 2026-12-29
+
+**Engine tuning toward throughput and risk-budgeted sizing after the Dec 23–24
+theta fills exposed two causes of the "no income" report (three fills, $16–$41
+credit each, 1 contract apiece, only SPY/QQQ/IWM):**
+
+- `agents/trade_engine/recommender.py` — quantity was hardcoded to `1` in
+  `_build_recommendation`, so an $84-max-loss IWM vertical used $84 of a $500
+  per-trade risk budget. Now sized `floor(risk_per_trade / max_loss)`, clamped
+  to 1–10 (Bridge order cap); `total_deployed` includes quantity.
+- `deployment/vm_auto_executor.py` — theta sweep universe expanded from
+  SPY/QQQ/IWM to 10 liquid ETFs with deep 30–45 DTE near-15-delta chains
+  (SPY, QQQ, IWM, DIA, SMH, TLT, GLD, EEM, XLE, XLF), so the sleeve can carry
+  ~10 concurrent spreads instead of being capped at three.
+- `docs/LEARNING_AND_BUCKETS.md` — bucket gate doc refreshed to the live
+  values (72/65), executor CAPITAL_LIMIT 25000.
+- Tests for risk-budget sizing added; 521 passing.
+
 ## v1.17.48 - 2026-12-22
 
 **Activate the theta sleeve in production: the executor ran `/recommend` only

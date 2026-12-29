@@ -1314,3 +1314,41 @@ def test_theta_sleeve_builds_mechanical_bear_call_in_downtrend():
     assert cand["short_strike"] == 105.0 and cand["long_strike"] == 106.0
     assert cand["legs"][0]["action"] == "SELL" and cand["legs"][1]["action"] == "BUY"
     assert rec._theta_sleeve_candidates("SPY", 100.0, chain, nvrp, {"trend": "neutral"}) == []
+
+
+def test_build_recommendation_sizes_quantity_to_risk_budget():
+    """A $500 risk budget on an $84-max-loss spread must carry 5 contracts,
+    not the old hardcoded 1; the cap is the Bridge's 10-lot order limit."""
+    recommender = TradeRecommender()
+    candidate = {
+        "type": "bull_put", "symbol": "TEST", "stock_price": 100, "dte": 30,
+        "credit": 0.16, "short_strike": 95, "long_strike": 96, "expiry": "2026-09-15",
+        "capital_required": 84, "max_profit": 16, "max_loss": 84,
+        "nvrp": {"iv": 0.25, "hv_20": 0.20, "iv_rank": 60, "vix": 20},
+        "score": {"composite_score": 70, "edge_score": 60},
+        "roi": {"max_profit": 16, "max_loss": 84, "probability_of_profit": 75,
+                "annualized_return_pct": 30},
+        "legs": [
+            {"symbol": "TEST", "strike": 95, "expiry": "2026-09-15", "option_type": "PUT",
+             "bid": 1.6, "ask": 1.7, "volume": 100, "open_interest": 500,
+             "iv": 0.25, "delta": -0.15, "dte": 30, "action": "SELL"},
+            {"symbol": "TEST", "strike": 96, "expiry": "2026-09-15", "option_type": "PUT",
+             "bid": 0.1, "ask": 0.11, "volume": 100, "open_interest": 500,
+             "iv": 0.25, "delta": -0.10, "dte": 30, "action": "BUY"},
+        ],
+    }
+    rec = recommender._build_recommendation(
+        candidate, MarketRegime.NEUTRAL, {"vix": 20}, {"iv": 0.25, "iv_rank": 60},
+        risk_per_trade=500.0,
+    )
+    assert rec.quantity == 5
+    bigger = recommender._build_recommendation(
+        candidate, MarketRegime.NEUTRAL, {"vix": 20}, {"iv": 0.25, "iv_rank": 60},
+        risk_per_trade=5000.0,
+    )
+    assert bigger.quantity == 10  # capped at the Bridge 10-lot limit
+    tiny = recommender._build_recommendation(
+        candidate, MarketRegime.NEUTRAL, {"vix": 20}, {"iv": 0.25, "iv_rank": 60},
+        risk_per_trade=50.0,
+    )
+    assert tiny.quantity == 1

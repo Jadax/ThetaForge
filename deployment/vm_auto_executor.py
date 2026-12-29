@@ -640,8 +640,14 @@ def run_equity_once(client: httpx.Client) -> int:
 # once per THETA_SWEEP_INTERVAL_SECONDS and at most one entry per symbol per
 # UTC day; open option positions block re-entry via held_symbols().
 THETA_SWEEP_ENABLED = os.getenv("THETA_SWEEP_ENABLED", "true").lower() == "true"
+# Liquid ETFs with deep 30-45 DTE chains near 15 delta (probed live:
+# OI >= 100 at the target expiry/delta). SPY/QQQ/IWM were the original three;
+# DIA/SMH/TLT/GLD/EEM/XLE/XLF join them so the sleeve can carry ~10
+# concurrent defined-risk spreads instead of being capped at three.
 THETA_SWEEP_SYMBOLS = [
-    s.strip().upper() for s in os.getenv("THETA_SWEEP_SYMBOLS", "SPY,QQQ,IWM").split(",")
+    s.strip().upper() for s in os.getenv(
+        "THETA_SWEEP_SYMBOLS", "SPY,QQQ,IWM,DIA,SMH,TLT,GLD,EEM,XLE,XLF"
+    ).split(",")
     if s.strip()
 ]
 THETA_SWEEP_INTERVAL_SECONDS = float(os.getenv("THETA_SWEEP_INTERVAL_SECONDS", "1800"))
