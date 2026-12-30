@@ -9,8 +9,8 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "54c20f5ac901d8d73f79d76dbfa8c5eca51cb88f81344e24d354ce9d90b5f757",
-    "entries_from_ledger": 96,
+    "ledger_sha": "a6975f8a0979ea779a59bbfe09f3608dc1b86ea33413fbe33a06f7431fb4ef6c",
+    "entries_from_ledger": 97,
     "entries_manual": 0,
     "entries_carried": 10,
     "prior_ledger_sha": "8a8d21fa65547ead68f9dddfcbec7674da9055b9f8dcfb891d649163eb910ef8"
@@ -20,12 +20,12 @@
       "label": "Algo Trader",
       "starting_capital": null,
       "deployable_capital": 5000.0,
-      "trades": 59,
-      "open": 7,
+      "trades": 60,
+      "open": 8,
       "closed": 52,
       "wins": 24,
       "realized_pnl": -610.11,
-      "unrealized_pnl": -196.0,
+      "unrealized_pnl": -212.6,
       "equity": null
     },
     "infinity_1k": {
@@ -37,12 +37,12 @@
       "closed": 2,
       "wins": 0,
       "realized_pnl": -16.04,
-      "unrealized_pnl": -5.07,
+      "unrealized_pnl": -5.33,
       "equity": 983.96
     }
   },
   "learning": {
-    "generated_at": "2026-12-30T18:35:37Z",
+    "generated_at": "2026-12-30T19:30:56Z",
     "window_days": 120,
     "closed_learnable": 46,
     "setups": [
@@ -398,9 +398,9 @@
     "symbol": "SPY",
     "since": "2026-10-16",
     "start": 760.77,
-    "last": 729.94,
+    "last": 727.7,
     "as_of": "2026-12-30",
-    "return_pct": -4.05,
+    "return_pct": -4.35,
     "series": [
       [
         "2026-10-16",
@@ -608,11 +608,133 @@
       ],
       [
         "2026-12-30",
-        729.94
+        727.7
       ]
     ]
   },
   "trades": [
+    {
+      "id": "aa65791f-7e96-4a32-9563-13ea12e6119b",
+      "source_id": "aa65791f-7e96-4a32-9563-13ea12e6119b",
+      "source": "ledger",
+      "ledger_ref": "aa65791f-7e96-4a32-9563-13ea12e6119b",
+      "order": {
+        "status": "Filled",
+        "filled": 6.0,
+        "remaining": 0.0,
+        "average_fill_price": -0.18,
+        "limit_price": -0.18,
+        "net_credit": 0.18,
+        "cost_to_close": null,
+        "realized_pnl": null,
+        "reason": null,
+        "quantity": 6,
+        "multiplier": 100,
+        "sec_type": "OPT",
+        "submitted_at": "2026-12-30T18:32:17.146491+00:00",
+        "updated_at": "2026-12-30T19:29:50.006827+00:00"
+      },
+      "symbol": "IWM",
+      "asset_class": "options",
+      "instrument_type": "option",
+      "shares": null,
+      "opened": "2026-12-30",
+      "closed": null,
+      "status": "open",
+      "strategy": "bear_call_credit",
+      "bucket": "algo_trader",
+      "legs": [
+        {
+          "action": "SELL",
+          "type": "CALL",
+          "strike": 273.0,
+          "expiry": "2027-01-29",
+          "dte": 30
+        },
+        {
+          "action": "BUY",
+          "type": "CALL",
+          "strike": 274.0,
+          "expiry": "2027-01-29",
+          "dte": 30
+        }
+      ],
+      "entry_ivr": 41.2,
+      "expected_move_pct": null,
+      "dte_at_entry": 30,
+      "entry_price": -0.18,
+      "stop_price": null,
+      "target_price": null,
+      "capital_at_risk": 492.0,
+      "max_profit": 108.0,
+      "net_pnl": 0.0,
+      "net_pnl_pct": 0.0,
+      "conditions": {
+        "engine": "options",
+        "captured_at": "2026-12-30",
+        "regime": "neutral",
+        "vix": 16.99,
+        "iv_rank": 44.3,
+        "expected_move_pct": 0.0,
+        "composite_score": 60.3,
+        "confidence_score": 43.3,
+        "pop": 79.4,
+        "edge_pct": 0.0,
+        "reasoning": "Strong liquidity ensures clean fills | Composite score: 60.3/100 | Win rate: 60.3% | Excellent annualized return: 206.8%",
+        "entry_rules": {
+          "preferred_dte": "30 DTE",
+          "entry_time": "Anytime",
+          "limit_order": true,
+          "fill_target": "Mid-price or better",
+          "max_slippage": "5% of credit/debit"
+        },
+        "exit_rules": {
+          "profit_target": "Close at 50% of max profit ($0.08 credit collected)",
+          "stop_loss": "Close at 2-3x credit received",
+          "time_exit": "Close at 9 DTE remaining",
+          "close_rule": "Whichever comes first: profit target, 21 DTE, or hard stop",
+          "max_loss_exit": "Close immediately if max loss hit",
+          "hold_to_expiry": "Only if <5 DTE, far OTM, and 80%+ of premium captured",
+          "roll_rules": "Roll out in time if tested, never roll for a loss",
+          "adjustment": "If short strike tested, roll up/down the tested side"
+        },
+        "trend": "bearish",
+        "signal": "sell",
+        "brain_score": -49.4,
+        "eff_iv_rank": 41.2,
+        "iv_hv_ratio": 1.06,
+        "short_strike_otm_pct": 3.98
+      },
+      "management_plan": {
+        "target": "take profit at 50% of max credit",
+        "stop": "roll the tested side at 2x the original credit",
+        "time": "manage/close at 21 DTE",
+        "event": "close before earnings if within 7 days"
+      },
+      "reason": "Bear Call Credit on IWM, placed on the paper account from the ThetaForge recommendation.",
+      "research": [],
+      "tags": [],
+      "exit_note": "Open \u00b7 monitoring the position.",
+      "timestamp": "2026-12-30T19:29:50.006827+00:00",
+      "live": {
+        "price": 0.195,
+        "kind": "spread",
+        "pnl": -9.0,
+        "pnl_pct": -1.8,
+        "r": -0.018,
+        "at": "2026-12-30T19:30:56+00:00"
+      },
+      "price_trail": [
+        {
+          "at": "2026-12-30",
+          "price": 0.18
+        },
+        {
+          "at": "2026-12-30T19:30:33+00:00",
+          "price": 0.195
+        }
+      ]
+    },
     {
       "id": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
       "source_id": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
@@ -632,7 +754,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-30T16:05:25.077587+00:00",
-        "updated_at": "2026-12-30T18:35:32.806638+00:00"
+        "updated_at": "2026-12-30T19:29:50.006799+00:00"
       },
       "symbol": "TLT",
       "asset_class": "options",
@@ -722,7 +844,7 @@
         "pnl": -7.5,
         "pnl_pct": -1.7,
         "r": -0.017,
-        "at": "2026-12-30T18:30:54+00:00"
+        "at": "2026-12-30T19:30:53+00:00"
       },
       "price_trail": [
         {
@@ -739,6 +861,10 @@
         },
         {
           "at": "2026-12-30T18:30:40+00:00",
+          "price": 0.115
+        },
+        {
+          "at": "2026-12-30T19:30:33+00:00",
           "price": 0.115
         }
       ]
@@ -762,7 +888,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-30T15:05:07.936826+00:00",
-        "updated_at": "2026-12-30T18:35:32.806618+00:00"
+        "updated_at": "2026-12-30T19:29:50.006783+00:00"
       },
       "symbol": "GLD",
       "asset_class": "options",
@@ -847,12 +973,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-12-30T15:08:10.209017+00:00",
       "live": {
-        "price": 0.25,
+        "price": 0.28,
         "kind": "spread",
-        "pnl": -14.0,
-        "pnl_pct": -3.8,
-        "r": -0.038,
-        "at": "2026-12-30T18:30:53+00:00"
+        "pnl": -20.0,
+        "pnl_pct": -5.5,
+        "r": -0.055,
+        "at": "2026-12-30T19:30:51+00:00"
       },
       "price_trail": [
         {
@@ -874,6 +1000,10 @@
         {
           "at": "2026-12-30T18:30:40+00:00",
           "price": 0.25
+        },
+        {
+          "at": "2026-12-30T19:30:33+00:00",
+          "price": 0.28
         }
       ]
     },
@@ -1128,12 +1258,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-12-29T15:29:39.959966+00:00",
       "live": {
-        "price": 0.99,
+        "price": 0.955,
         "kind": "spread",
-        "pnl": -43.0,
-        "pnl_pct": -9.7,
-        "r": -0.097,
-        "at": "2026-12-30T18:30:52+00:00"
+        "pnl": -39.5,
+        "pnl_pct": -8.9,
+        "r": -0.089,
+        "at": "2026-12-30T19:30:49+00:00"
       },
       "price_trail": [
         {
@@ -1183,6 +1313,10 @@
         {
           "at": "2026-12-30T18:30:40+00:00",
           "price": 0.99
+        },
+        {
+          "at": "2026-12-30T19:30:33+00:00",
+          "price": 0.955
         }
       ]
     },
@@ -1290,12 +1424,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-12-29T15:29:39.959959+00:00",
       "live": {
-        "price": 1.09,
+        "price": 1.12,
         "kind": "spread",
-        "pnl": -40.0,
-        "pnl_pct": -9.3,
-        "r": -0.093,
-        "at": "2026-12-30T18:30:50+00:00"
+        "pnl": -43.0,
+        "pnl_pct": -10.0,
+        "r": -0.1,
+        "at": "2026-12-30T19:30:47+00:00"
       },
       "price_trail": [
         {
@@ -1345,6 +1479,10 @@
         {
           "at": "2026-12-30T18:30:40+00:00",
           "price": 1.09
+        },
+        {
+          "at": "2026-12-30T19:30:33+00:00",
+          "price": 1.12
         }
       ]
     },
@@ -1457,7 +1595,7 @@
         "pnl": -26.0,
         "pnl_pct": -9.6,
         "r": -0.096,
-        "at": "2026-12-30T18:30:49+00:00"
+        "at": "2026-12-30T19:30:45+00:00"
       },
       "price_trail": [
         {
@@ -1591,6 +1729,10 @@
         {
           "at": "2026-12-30T18:30:40+00:00",
           "price": 0.54
+        },
+        {
+          "at": "2026-12-30T19:30:33+00:00",
+          "price": 0.54
         }
       ]
     },
@@ -1698,12 +1840,12 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-12-24T15:30:32.048230+00:00",
       "live": {
-        "price": 0.675,
+        "price": 0.705,
         "kind": "spread",
-        "pnl": -26.5,
-        "pnl_pct": -7.4,
-        "r": -0.074,
-        "at": "2026-12-30T18:30:48+00:00"
+        "pnl": -29.5,
+        "pnl_pct": -8.2,
+        "r": -0.082,
+        "at": "2026-12-30T19:30:43+00:00"
       },
       "price_trail": [
         {
@@ -1837,6 +1979,10 @@
         {
           "at": "2026-12-30T18:30:40+00:00",
           "price": 0.675
+        },
+        {
+          "at": "2026-12-30T19:30:33+00:00",
+          "price": 0.705
         }
       ]
     },
@@ -1942,7 +2088,7 @@
       "research": [],
       "tags": [],
       "exit_note": "Auto-closed at the 50% of max-credit take-profit target.",
-      "timestamp": "2026-12-30T18:35:32.806646+00:00",
+      "timestamp": "2026-12-30T19:29:50.006807+00:00",
       "live": {
         "price": 0.08,
         "kind": "spread",
@@ -2103,7 +2249,7 @@
         "multiplier": 100,
         "sec_type": null,
         "submitted_at": "2026-12-30T16:48:53.705510+00:00",
-        "updated_at": "2026-12-30T18:35:32.806646+00:00"
+        "updated_at": "2026-12-30T19:29:50.006807+00:00"
       },
       "review": {
         "verdict": "win",
@@ -3488,18 +3634,14 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-06T15:03:34.148260+00:00",
       "live": {
-        "price": 88.35,
+        "price": 88.27,
         "kind": "stock",
-        "pnl": -5.07,
-        "pnl_pct": -44.9,
-        "r": -0.449,
-        "at": "2026-12-30T18:30:46+00:00"
+        "pnl": -5.33,
+        "pnl_pct": -47.2,
+        "r": -0.472,
+        "at": "2026-12-30T19:30:37+00:00"
       },
       "price_trail": [
-        {
-          "at": "2026-11-12T18:30:51+00:00",
-          "price": 91.415
-        },
         {
           "at": "2026-11-12T19:31:41+00:00",
           "price": 91.335
@@ -4455,6 +4597,10 @@
         {
           "at": "2026-12-30T18:30:40+00:00",
           "price": 88.35
+        },
+        {
+          "at": "2026-12-30T19:30:33+00:00",
+          "price": 88.265
         }
       ]
     },
@@ -8330,18 +8476,14 @@
       "exit_note": "Open \u00b7 monitoring the position.",
       "timestamp": "2026-11-02T17:31:48.565507+00:00",
       "live": {
-        "price": 6.03,
+        "price": 6.08,
         "kind": "stock",
-        "pnl": -39.0,
-        "pnl_pct": -79.6,
-        "r": -0.796,
-        "at": "2026-12-30T18:30:46+00:00"
+        "pnl": -38.1,
+        "pnl_pct": -77.8,
+        "r": -0.778,
+        "at": "2026-12-30T19:30:37+00:00"
       },
       "price_trail": [
-        {
-          "at": "2026-11-12T18:30:51+00:00",
-          "price": 7.74
-        },
         {
           "at": "2026-11-12T19:31:41+00:00",
           "price": 7.81
@@ -9297,6 +9439,10 @@
         {
           "at": "2026-12-30T18:30:40+00:00",
           "price": 6.03
+        },
+        {
+          "at": "2026-12-30T19:30:33+00:00",
+          "price": 6.075
         }
       ]
     },
