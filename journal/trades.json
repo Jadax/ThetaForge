@@ -9,8 +9,8 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "8c6ccc5e60137ca0f22216bfec8451d5d34942fcefa05a7dcb8a1c7129de8642",
-    "entries_from_ledger": 94,
+    "ledger_sha": "4aa0d00b64f9cf483c54eed6c3fb0a3376add28e0b86b6ec023bfad1063ca1fd",
+    "entries_from_ledger": 95,
     "entries_manual": 0,
     "entries_carried": 10,
     "prior_ledger_sha": "8a8d21fa65547ead68f9dddfcbec7674da9055b9f8dcfb891d649163eb910ef8"
@@ -20,8 +20,8 @@
       "label": "Algo Trader",
       "starting_capital": null,
       "deployable_capital": 5000.0,
-      "trades": 58,
-      "open": 7,
+      "trades": 59,
+      "open": 8,
       "closed": 51,
       "wins": 23,
       "realized_pnl": -617.11,
@@ -42,7 +42,7 @@
     }
   },
   "learning": {
-    "generated_at": "2026-12-30T15:31:56Z",
+    "generated_at": "2026-12-30T16:07:04Z",
     "window_days": 120,
     "closed_learnable": 45,
     "setups": [
@@ -602,6 +602,110 @@
   },
   "trades": [
     {
+      "id": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
+      "source_id": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
+      "source": "ledger",
+      "ledger_ref": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
+      "order": {
+        "status": "Filled",
+        "filled": 5.0,
+        "remaining": 0.0,
+        "average_fill_price": -0.1,
+        "limit_price": -0.1,
+        "net_credit": 0.1,
+        "cost_to_close": null,
+        "realized_pnl": null,
+        "reason": null,
+        "quantity": 5,
+        "multiplier": 100,
+        "sec_type": "OPT",
+        "submitted_at": "2026-12-30T16:05:25.077587+00:00",
+        "updated_at": "2026-12-30T16:06:49.462545+00:00"
+      },
+      "symbol": "TLT",
+      "asset_class": "options",
+      "instrument_type": "option",
+      "shares": null,
+      "opened": "2026-12-30",
+      "closed": null,
+      "status": "open",
+      "strategy": "bear_call_credit",
+      "bucket": "algo_trader",
+      "legs": [
+        {
+          "action": "SELL",
+          "type": "CALL",
+          "strike": 82.0,
+          "expiry": "2027-02-05",
+          "dte": 37
+        },
+        {
+          "action": "BUY",
+          "type": "CALL",
+          "strike": 83.0,
+          "expiry": "2027-02-05",
+          "dte": 37
+        }
+      ],
+      "entry_ivr": 100.0,
+      "expected_move_pct": null,
+      "dte_at_entry": 37,
+      "entry_price": -0.1,
+      "stop_price": null,
+      "target_price": null,
+      "capital_at_risk": 450.0,
+      "max_profit": 50.0,
+      "net_pnl": 0.0,
+      "net_pnl_pct": 0.0,
+      "conditions": {
+        "engine": "options",
+        "captured_at": "2026-12-30",
+        "regime": "neutral",
+        "vix": 16.01,
+        "iv_rank": 100.0,
+        "expected_move_pct": 0.0,
+        "composite_score": 71.7,
+        "confidence_score": 75.5,
+        "pop": 82.4,
+        "edge_pct": 0.0,
+        "reasoning": "Composite score: 71.7/100 | Win rate: 71.7% | Excellent annualized return: 98.7%",
+        "entry_rules": {
+          "preferred_dte": "37 DTE",
+          "entry_time": "Anytime",
+          "limit_order": true,
+          "fill_target": "Mid-price or better",
+          "max_slippage": "5% of credit/debit"
+        },
+        "exit_rules": {
+          "profit_target": "Close at 75% of max profit ($0.07 credit collected)",
+          "stop_loss": "Close at 2-3x credit received",
+          "time_exit": "Close at 16 DTE remaining",
+          "close_rule": "Whichever comes first: profit target, 21 DTE, or hard stop",
+          "max_loss_exit": "Close immediately if max loss hit",
+          "hold_to_expiry": "Only if <5 DTE, far OTM, and 80%+ of premium captured",
+          "roll_rules": "Roll out in time if tested, never roll for a loss",
+          "adjustment": "If short strike tested, roll up/down the tested side"
+        },
+        "trend": null,
+        "signal": null,
+        "brain_score": null,
+        "eff_iv_rank": null,
+        "iv_hv_ratio": null,
+        "short_strike_otm_pct": 3.5
+      },
+      "management_plan": {
+        "target": "take profit at 50% of max credit",
+        "stop": "roll the tested side at 2x the original credit",
+        "time": "manage/close at 21 DTE",
+        "event": "close before earnings if within 7 days"
+      },
+      "reason": "Bear Call Credit on TLT, placed on the paper account from the ThetaForge recommendation.",
+      "research": [],
+      "tags": [],
+      "exit_note": "Open \u00b7 monitoring the position.",
+      "timestamp": "2026-12-30T16:06:49.462545+00:00"
+    },
+    {
       "id": "42f836fa-2be1-4d92-8aff-9a86a095cae5",
       "source_id": "42f836fa-2be1-4d92-8aff-9a86a095cae5",
       "source": "ledger",
@@ -620,7 +724,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-30T15:05:07.936826+00:00",
-        "updated_at": "2026-12-30T15:30:55.176844+00:00"
+        "updated_at": "2026-12-30T16:06:49.462525+00:00"
       },
       "symbol": "GLD",
       "asset_class": "options",
