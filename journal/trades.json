@@ -9,7 +9,7 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "1af41fdcfe7fe9a392e9698a117f5f37854c82211db7ddee1734ac6efc08de22",
+    "ledger_sha": "54c20f5ac901d8d73f79d76dbfa8c5eca51cb88f81344e24d354ce9d90b5f757",
     "entries_from_ledger": 96,
     "entries_manual": 0,
     "entries_carried": 10,
@@ -42,7 +42,7 @@
     }
   },
   "learning": {
-    "generated_at": "2026-12-30T18:30:54Z",
+    "generated_at": "2026-12-30T18:35:37Z",
     "window_days": 120,
     "closed_learnable": 46,
     "setups": [
@@ -632,7 +632,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-30T16:05:25.077587+00:00",
-        "updated_at": "2026-12-30T18:30:39.214179+00:00"
+        "updated_at": "2026-12-30T18:35:32.806638+00:00"
       },
       "symbol": "TLT",
       "asset_class": "options",
@@ -762,7 +762,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-30T15:05:07.936826+00:00",
-        "updated_at": "2026-12-30T18:30:39.214160+00:00"
+        "updated_at": "2026-12-30T18:35:32.806618+00:00"
       },
       "symbol": "GLD",
       "asset_class": "options",
@@ -1942,7 +1942,7 @@
       "research": [],
       "tags": [],
       "exit_note": "Auto-closed at the 50% of max-credit take-profit target.",
-      "timestamp": "2026-12-30T18:30:39.214186+00:00",
+      "timestamp": "2026-12-30T18:35:32.806646+00:00",
       "live": {
         "price": 0.08,
         "kind": "spread",
@@ -2103,7 +2103,7 @@
         "multiplier": 100,
         "sec_type": null,
         "submitted_at": "2026-12-30T16:48:53.705510+00:00",
-        "updated_at": "2026-12-30T18:30:39.214186+00:00"
+        "updated_at": "2026-12-30T18:35:32.806646+00:00"
       },
       "review": {
         "verdict": "win",
