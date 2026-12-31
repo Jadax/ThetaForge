@@ -9,8 +9,8 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "1faf55de19f793d1e2223dc3726a7532d8e353a49bf3764bc0dadfa9d457232b",
-    "entries_from_ledger": 99,
+    "ledger_sha": "72901a3b6b610f4e5dd0c737a177bb55eeeaa9ef3d57613f7fea068a4e4c05a4",
+    "entries_from_ledger": 101,
     "entries_manual": 0,
     "entries_carried": 10,
     "prior_ledger_sha": "8a8d21fa65547ead68f9dddfcbec7674da9055b9f8dcfb891d649163eb910ef8"
@@ -21,11 +21,11 @@
       "starting_capital": null,
       "deployable_capital": 5000.0,
       "trades": 60,
-      "open": 6,
-      "closed": 54,
-      "wins": 24,
-      "realized_pnl": -722.11,
-      "unrealized_pnl": -158.1,
+      "open": 4,
+      "closed": 56,
+      "wins": 25,
+      "realized_pnl": -787.11,
+      "unrealized_pnl": -113.6,
       "equity": null
     },
     "infinity_1k": {
@@ -42,9 +42,9 @@
     }
   },
   "learning": {
-    "generated_at": "2026-12-31T14:52:34Z",
+    "generated_at": "2026-12-31T14:59:41Z",
     "window_days": 120,
-    "closed_learnable": 48,
+    "closed_learnable": 50,
     "setups": [
       {
         "when": {
@@ -193,11 +193,11 @@
           "asset": "options",
           "strategy": "bear_call_credit"
         },
-        "n": 6,
-        "mean_units": -0.229,
-        "se": 0.474,
-        "win_rate": 66.7,
-        "win_rate_shrunk": 60.0
+        "n": 7,
+        "mean_units": -0.182,
+        "se": 0.403,
+        "win_rate": 71.4,
+        "win_rate_shrunk": 63.6
       },
       {
         "when": {
@@ -205,11 +205,11 @@
           "strategy": "bear_call_credit",
           "dte_band": "dte30-45"
         },
-        "n": 4,
-        "mean_units": -0.687,
-        "se": 0.594,
-        "win_rate": 50.0,
-        "win_rate_shrunk": 50.0
+        "n": 5,
+        "mean_units": -0.529,
+        "se": 0.486,
+        "win_rate": 60.0,
+        "win_rate_shrunk": 55.6
       },
       {
         "when": {
@@ -229,11 +229,34 @@
           "strategy": "bear_call_credit",
           "trend": "neutral"
         },
-        "n": 6,
-        "mean_units": -0.229,
-        "se": 0.474,
-        "win_rate": 66.7,
-        "win_rate_shrunk": 60.0
+        "n": 7,
+        "mean_units": -0.182,
+        "se": 0.403,
+        "win_rate": 71.4,
+        "win_rate_shrunk": 63.6
+      },
+      {
+        "when": {
+          "asset": "options",
+          "strategy": "bull_put_credit"
+        },
+        "n": 3,
+        "mean_units": -1.179,
+        "se": 0.09,
+        "win_rate": 0.0,
+        "win_rate_shrunk": 28.6
+      },
+      {
+        "when": {
+          "asset": "options",
+          "strategy": "bull_put_credit",
+          "trend": "neutral"
+        },
+        "n": 3,
+        "mean_units": -1.179,
+        "se": 0.09,
+        "win_rate": 0.0,
+        "win_rate_shrunk": 28.6
       },
       {
         "when": {
@@ -370,7 +393,7 @@
         },
         "action": "penalize",
         "points": -5.0,
-        "evidence": "n=6, mean -0.23 (+/-0.47), win 67%"
+        "evidence": "n=7, mean -0.18 (+/-0.40), win 71%"
       },
       {
         "when": {
@@ -380,7 +403,7 @@
         },
         "action": "penalize",
         "points": -5.0,
-        "evidence": "n=6, mean -0.23 (+/-0.47), win 67%"
+        "evidence": "n=7, mean -0.18 (+/-0.40), win 71%"
       },
       {
         "when": {
@@ -637,6 +660,173 @@
   },
   "trades": [
     {
+      "id": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
+      "source_id": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
+      "source": "ledger",
+      "ledger_ref": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
+      "order": {
+        "status": "Filled",
+        "filled": 5.0,
+        "remaining": 0.0,
+        "average_fill_price": -0.1,
+        "limit_price": -0.1,
+        "net_credit": 0.1,
+        "cost_to_close": null,
+        "realized_pnl": null,
+        "reason": null,
+        "quantity": 5,
+        "multiplier": 100,
+        "sec_type": "OPT",
+        "submitted_at": "2026-12-30T16:05:25.077587+00:00",
+        "updated_at": "2026-12-31T14:52:06.651049+00:00"
+      },
+      "symbol": "TLT",
+      "asset_class": "options",
+      "instrument_type": "option",
+      "shares": null,
+      "opened": "2026-12-30",
+      "closed": "2026-12-31",
+      "status": "closed",
+      "strategy": "bear_call_credit",
+      "bucket": "algo_trader",
+      "legs": [
+        {
+          "action": "SELL",
+          "type": "CALL",
+          "strike": 82.0,
+          "expiry": "2027-02-05",
+          "dte": 37
+        },
+        {
+          "action": "BUY",
+          "type": "CALL",
+          "strike": 83.0,
+          "expiry": "2027-02-05",
+          "dte": 37
+        }
+      ],
+      "entry_ivr": 100.0,
+      "expected_move_pct": null,
+      "dte_at_entry": 37,
+      "entry_price": -0.1,
+      "stop_price": null,
+      "target_price": null,
+      "capital_at_risk": 450.0,
+      "max_profit": 50.0,
+      "net_pnl": 5.0,
+      "net_pnl_pct": 0.0111,
+      "conditions": {
+        "engine": "options",
+        "captured_at": "2026-12-30",
+        "regime": "neutral",
+        "vix": 16.01,
+        "iv_rank": 100.0,
+        "expected_move_pct": 0.0,
+        "composite_score": 71.7,
+        "confidence_score": 75.5,
+        "pop": 82.4,
+        "edge_pct": 0.0,
+        "reasoning": "Composite score: 71.7/100 | Win rate: 71.7% | Excellent annualized return: 98.7%",
+        "entry_rules": {
+          "preferred_dte": "37 DTE",
+          "entry_time": "Anytime",
+          "limit_order": true,
+          "fill_target": "Mid-price or better",
+          "max_slippage": "5% of credit/debit"
+        },
+        "exit_rules": {
+          "profit_target": "Close at 75% of max profit ($0.07 credit collected)",
+          "stop_loss": "Close at 2-3x credit received",
+          "time_exit": "Close at 16 DTE remaining",
+          "close_rule": "Whichever comes first: profit target, 21 DTE, or hard stop",
+          "max_loss_exit": "Close immediately if max loss hit",
+          "hold_to_expiry": "Only if <5 DTE, far OTM, and 80%+ of premium captured",
+          "roll_rules": "Roll out in time if tested, never roll for a loss",
+          "adjustment": "If short strike tested, roll up/down the tested side"
+        },
+        "trend": null,
+        "signal": null,
+        "brain_score": null,
+        "eff_iv_rank": null,
+        "iv_hv_ratio": null,
+        "short_strike_otm_pct": 3.5
+      },
+      "management_plan": {
+        "target": "take profit at 50% of max credit",
+        "stop": "roll the tested side at 2x the original credit",
+        "time": "manage/close at 21 DTE",
+        "event": "close before earnings if within 7 days"
+      },
+      "reason": "Bear Call Credit on TLT, placed on the paper account from the ThetaForge recommendation.",
+      "research": [],
+      "tags": [],
+      "exit_note": "Auto-closed at the 50% of max-credit take-profit target.",
+      "timestamp": "2026-12-31T14:59:38.931051+00:00",
+      "live": {
+        "price": 0.11,
+        "kind": "spread",
+        "pnl": -5.0,
+        "pnl_pct": -1.1,
+        "r": -0.011,
+        "at": "2026-12-31T14:31:15+00:00"
+      },
+      "price_trail": [
+        {
+          "at": "2026-12-30",
+          "price": 0.1
+        },
+        {
+          "at": "2026-12-30T16:30:21+00:00",
+          "price": 0.12
+        },
+        {
+          "at": "2026-12-30T17:31:51+00:00",
+          "price": 0.115
+        },
+        {
+          "at": "2026-12-30T18:30:40+00:00",
+          "price": 0.115
+        },
+        {
+          "at": "2026-12-30T19:30:33+00:00",
+          "price": 0.115
+        },
+        {
+          "at": "2026-12-31T13:31:07+00:00",
+          "price": 0.11
+        },
+        {
+          "at": "2026-12-31T14:31:07+00:00",
+          "price": 0.11
+        }
+      ],
+      "close_order": {
+        "status": "Filled",
+        "filled": 5.0,
+        "remaining": 0.0,
+        "average_fill_price": 0.09,
+        "limit_price": 0.09,
+        "net_credit": -0.09,
+        "cost_to_close": 0.09,
+        "realized_pnl": 5.0,
+        "reason": "close_profit",
+        "quantity": 5,
+        "multiplier": 100,
+        "sec_type": null,
+        "submitted_at": "2026-12-31T14:52:06.651049+00:00",
+        "updated_at": "2026-12-31T14:59:38.931051+00:00"
+      },
+      "review": {
+        "verdict": "win",
+        "drivers": [
+          "exit: close profit",
+          "outcome +0.10 x credit"
+        ],
+        "lesson": "Thesis played out to its target -- repeat this setup.",
+        "units": 0.1
+      }
+    },
+    {
       "id": "42f836fa-2be1-4d92-8aff-9a86a095cae5",
       "source_id": "42f836fa-2be1-4d92-8aff-9a86a095cae5",
       "source": "ledger",
@@ -738,7 +928,7 @@
       "research": [],
       "tags": [],
       "exit_note": "Auto-closed at the 2x-credit loss stop.",
-      "timestamp": "2026-12-31T14:52:06.666667+00:00",
+      "timestamp": "2026-12-31T14:59:38.931025+00:00",
       "live": {
         "price": 0.405,
         "kind": "spread",
@@ -795,7 +985,7 @@
         "multiplier": 100,
         "sec_type": null,
         "submitted_at": "2026-12-31T14:46:36.168661+00:00",
-        "updated_at": "2026-12-31T14:52:06.666667+00:00"
+        "updated_at": "2026-12-31T14:59:38.931025+00:00"
       },
       "review": {
         "verdict": "loss",
@@ -938,84 +1128,84 @@
       ]
     },
     {
-      "id": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
-      "source_id": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
+      "id": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
+      "source_id": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
       "source": "ledger",
-      "ledger_ref": "cf6eb619-e8bb-4ced-b3a8-52a2820901f7",
+      "ledger_ref": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
       "order": {
         "status": "Filled",
-        "filled": 5.0,
+        "filled": 1.0,
         "remaining": 0.0,
-        "average_fill_price": -0.1,
-        "limit_price": -0.1,
-        "net_credit": 0.1,
+        "average_fill_price": -0.66,
+        "limit_price": -0.56,
+        "net_credit": 0.56,
         "cost_to_close": null,
         "realized_pnl": null,
         "reason": null,
-        "quantity": 5,
+        "quantity": 1,
         "multiplier": 100,
         "sec_type": "OPT",
-        "submitted_at": "2026-12-30T16:05:25.077587+00:00",
-        "updated_at": "2026-12-31T14:52:06.651049+00:00"
+        "submitted_at": "2026-12-29T15:16:26.336455+00:00",
+        "updated_at": "2026-12-31T14:59:14.342190+00:00"
       },
-      "symbol": "TLT",
+      "symbol": "AMZN",
       "asset_class": "options",
       "instrument_type": "option",
       "shares": null,
-      "opened": "2026-12-30",
-      "closed": null,
-      "status": "open",
-      "strategy": "bear_call_credit",
+      "opened": "2026-12-29",
+      "closed": "2026-12-31",
+      "status": "closed",
+      "strategy": "bull_put_credit",
       "bucket": "algo_trader",
       "legs": [
         {
           "action": "SELL",
-          "type": "CALL",
-          "strike": 82.0,
-          "expiry": "2027-02-05",
-          "dte": 37
+          "type": "PUT",
+          "strike": 255.0,
+          "expiry": "2027-01-29",
+          "dte": 31
         },
         {
           "action": "BUY",
-          "type": "CALL",
-          "strike": 83.0,
-          "expiry": "2027-02-05",
-          "dte": 37
+          "type": "PUT",
+          "strike": 250.0,
+          "expiry": "2027-01-29",
+          "dte": 31
         }
       ],
-      "entry_ivr": 100.0,
+      "entry_ivr": 8.0,
       "expected_move_pct": null,
-      "dte_at_entry": 37,
-      "entry_price": -0.1,
+      "dte_at_entry": 31,
+      "entry_price": -0.66,
       "stop_price": null,
       "target_price": null,
-      "capital_at_risk": 450.0,
-      "max_profit": 50.0,
-      "net_pnl": 0.0,
-      "net_pnl_pct": 0.0,
+      "capital_at_risk": 444.0,
+      "max_profit": 56.0,
+      "net_pnl": -70.0,
+      "net_pnl_pct": -0.1577,
       "conditions": {
         "engine": "options",
-        "captured_at": "2026-12-30",
+        "captured_at": "2026-12-29",
         "regime": "neutral",
-        "vix": 16.01,
-        "iv_rank": 100.0,
+        "vix": 15.6,
+        "iv_rank": 8.0,
         "expected_move_pct": 0.0,
-        "composite_score": 71.7,
-        "confidence_score": 75.5,
-        "pop": 82.4,
+        "composite_score": 67.8,
+        "confidence_score": 62.4,
+        "pop": 74.3,
         "edge_pct": 0.0,
-        "reasoning": "Composite score: 71.7/100 | Win rate: 71.7% | Excellent annualized return: 98.7%",
+        "reasoning": "Composite score: 67.8/100 | Win rate: 69.8% | Excellent annualized return: 131.9%",
         "entry_rules": {
-          "preferred_dte": "37 DTE",
+          "preferred_dte": "31 DTE",
           "entry_time": "Anytime",
           "limit_order": true,
           "fill_target": "Mid-price or better",
           "max_slippage": "5% of credit/debit"
         },
         "exit_rules": {
-          "profit_target": "Close at 75% of max profit ($0.07 credit collected)",
+          "profit_target": "Close at 50% of max profit ($0.28 credit collected)",
           "stop_loss": "Close at 2-3x credit received",
-          "time_exit": "Close at 16 DTE remaining",
+          "time_exit": "Close at 10 DTE remaining",
           "close_rule": "Whichever comes first: profit target, 21 DTE, or hard stop",
           "max_loss_exit": "Close immediately if max loss hit",
           "hold_to_expiry": "Only if <5 DTE, far OTM, and 80%+ of premium captured",
@@ -1027,7 +1217,7 @@
         "brain_score": null,
         "eff_iv_rank": null,
         "iv_hv_ratio": null,
-        "short_strike_otm_pct": 3.5
+        "short_strike_otm_pct": 6.73
       },
       "management_plan": {
         "target": "take profit at 50% of max credit",
@@ -1035,49 +1225,98 @@
         "time": "manage/close at 21 DTE",
         "event": "close before earnings if within 7 days"
       },
-      "reason": "Bear Call Credit on TLT, placed on the paper account from the ThetaForge recommendation.",
+      "reason": "Bull Put Credit on AMZN, placed on the paper account from the ThetaForge recommendation.",
       "research": [],
       "tags": [],
-      "exit_note": "Open \u00b7 monitoring the position.",
-      "timestamp": "2026-12-30T16:06:49.462545+00:00",
+      "exit_note": "Auto-closed at the 2x-credit loss stop.",
+      "timestamp": "2026-12-31T14:59:38.931067+00:00",
       "live": {
-        "price": 0.11,
+        "price": 0.955,
         "kind": "spread",
-        "pnl": -5.0,
-        "pnl_pct": -1.1,
-        "r": -0.011,
-        "at": "2026-12-31T14:31:15+00:00"
+        "pnl": -39.5,
+        "pnl_pct": -8.9,
+        "r": -0.089,
+        "at": "2026-12-30T19:30:49+00:00"
       },
       "price_trail": [
         {
-          "at": "2026-12-30",
-          "price": 0.1
+          "at": "2026-12-29",
+          "price": 0.56
+        },
+        {
+          "at": "2026-12-29T15:30:20+00:00",
+          "price": 0.795
+        },
+        {
+          "at": "2026-12-29T16:31:08+00:00",
+          "price": 0.755
+        },
+        {
+          "at": "2026-12-29T17:31:22+00:00",
+          "price": 0.815
+        },
+        {
+          "at": "2026-12-29T18:31:17+00:00",
+          "price": 0.82
+        },
+        {
+          "at": "2026-12-29T19:30:40+00:00",
+          "price": 0.845
+        },
+        {
+          "at": "2026-12-30T13:31:50+00:00",
+          "price": 0.905
+        },
+        {
+          "at": "2026-12-30T14:30:30+00:00",
+          "price": 0.905
+        },
+        {
+          "at": "2026-12-30T15:31:33+00:00",
+          "price": 0.735
         },
         {
           "at": "2026-12-30T16:30:21+00:00",
-          "price": 0.12
+          "price": 0.85
         },
         {
           "at": "2026-12-30T17:31:51+00:00",
-          "price": 0.115
+          "price": 0.83
         },
         {
           "at": "2026-12-30T18:30:40+00:00",
-          "price": 0.115
+          "price": 0.99
         },
         {
           "at": "2026-12-30T19:30:33+00:00",
-          "price": 0.115
-        },
-        {
-          "at": "2026-12-31T13:31:07+00:00",
-          "price": 0.11
-        },
-        {
-          "at": "2026-12-31T14:31:07+00:00",
-          "price": 0.11
+          "price": 0.955
         }
-      ]
+      ],
+      "close_order": {
+        "status": "Filled",
+        "filled": 1.0,
+        "remaining": 0.0,
+        "average_fill_price": 1.26,
+        "limit_price": 1.35,
+        "net_credit": -1.35,
+        "cost_to_close": 1.35,
+        "realized_pnl": -70.0,
+        "reason": "close_loss",
+        "quantity": 1,
+        "multiplier": 100,
+        "sec_type": null,
+        "submitted_at": "2026-12-31T14:59:14.342190+00:00",
+        "updated_at": "2026-12-31T14:59:38.931067+00:00"
+      },
+      "review": {
+        "verdict": "loss",
+        "drivers": [
+          "exit: close loss",
+          "outcome -1.25 x credit"
+        ],
+        "lesson": "The underlying moved through the short strike; premium did not cover the move.",
+        "units": -1.25
+      }
     },
     {
       "id": "fc2cf016-5e7e-46a9-a27d-c3a35b21ff26",
@@ -1225,172 +1464,6 @@
         "lesson": "The underlying moved through the short strike; premium did not cover the move.",
         "units": -1.206
       }
-    },
-    {
-      "id": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
-      "source_id": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
-      "source": "ledger",
-      "ledger_ref": "50e1bc5a-8331-47c7-96f3-5dc9496c466c",
-      "order": {
-        "status": "Filled",
-        "filled": 1.0,
-        "remaining": 0.0,
-        "average_fill_price": -0.66,
-        "limit_price": -0.56,
-        "net_credit": 0.56,
-        "cost_to_close": null,
-        "realized_pnl": null,
-        "reason": null,
-        "quantity": 1,
-        "multiplier": 100,
-        "sec_type": "OPT",
-        "submitted_at": "2026-12-29T15:16:26.336455+00:00",
-        "updated_at": "2026-12-31T14:39:57.929113+00:00"
-      },
-      "symbol": "AMZN",
-      "asset_class": "options",
-      "instrument_type": "option",
-      "shares": null,
-      "opened": "2026-12-29",
-      "closed": null,
-      "status": "open",
-      "strategy": "bull_put_credit",
-      "bucket": "algo_trader",
-      "legs": [
-        {
-          "action": "SELL",
-          "type": "PUT",
-          "strike": 255.0,
-          "expiry": "2027-01-29",
-          "dte": 31
-        },
-        {
-          "action": "BUY",
-          "type": "PUT",
-          "strike": 250.0,
-          "expiry": "2027-01-29",
-          "dte": 31
-        }
-      ],
-      "entry_ivr": 8.0,
-      "expected_move_pct": null,
-      "dte_at_entry": 31,
-      "entry_price": -0.66,
-      "stop_price": null,
-      "target_price": null,
-      "capital_at_risk": 444.0,
-      "max_profit": 56.0,
-      "net_pnl": 0.0,
-      "net_pnl_pct": 0.0,
-      "conditions": {
-        "engine": "options",
-        "captured_at": "2026-12-29",
-        "regime": "neutral",
-        "vix": 15.6,
-        "iv_rank": 8.0,
-        "expected_move_pct": 0.0,
-        "composite_score": 67.8,
-        "confidence_score": 62.4,
-        "pop": 74.3,
-        "edge_pct": 0.0,
-        "reasoning": "Composite score: 67.8/100 | Win rate: 69.8% | Excellent annualized return: 131.9%",
-        "entry_rules": {
-          "preferred_dte": "31 DTE",
-          "entry_time": "Anytime",
-          "limit_order": true,
-          "fill_target": "Mid-price or better",
-          "max_slippage": "5% of credit/debit"
-        },
-        "exit_rules": {
-          "profit_target": "Close at 50% of max profit ($0.28 credit collected)",
-          "stop_loss": "Close at 2-3x credit received",
-          "time_exit": "Close at 10 DTE remaining",
-          "close_rule": "Whichever comes first: profit target, 21 DTE, or hard stop",
-          "max_loss_exit": "Close immediately if max loss hit",
-          "hold_to_expiry": "Only if <5 DTE, far OTM, and 80%+ of premium captured",
-          "roll_rules": "Roll out in time if tested, never roll for a loss",
-          "adjustment": "If short strike tested, roll up/down the tested side"
-        },
-        "trend": null,
-        "signal": null,
-        "brain_score": null,
-        "eff_iv_rank": null,
-        "iv_hv_ratio": null,
-        "short_strike_otm_pct": 6.73
-      },
-      "management_plan": {
-        "target": "take profit at 50% of max credit",
-        "stop": "roll the tested side at 2x the original credit",
-        "time": "manage/close at 21 DTE",
-        "event": "close before earnings if within 7 days"
-      },
-      "reason": "Bull Put Credit on AMZN, placed on the paper account from the ThetaForge recommendation.",
-      "research": [],
-      "tags": [],
-      "exit_note": "Open \u00b7 monitoring the position.",
-      "timestamp": "2026-12-29T15:29:39.959966+00:00",
-      "live": {
-        "price": 0.955,
-        "kind": "spread",
-        "pnl": -39.5,
-        "pnl_pct": -8.9,
-        "r": -0.089,
-        "at": "2026-12-30T19:30:49+00:00"
-      },
-      "price_trail": [
-        {
-          "at": "2026-12-29",
-          "price": 0.56
-        },
-        {
-          "at": "2026-12-29T15:30:20+00:00",
-          "price": 0.795
-        },
-        {
-          "at": "2026-12-29T16:31:08+00:00",
-          "price": 0.755
-        },
-        {
-          "at": "2026-12-29T17:31:22+00:00",
-          "price": 0.815
-        },
-        {
-          "at": "2026-12-29T18:31:17+00:00",
-          "price": 0.82
-        },
-        {
-          "at": "2026-12-29T19:30:40+00:00",
-          "price": 0.845
-        },
-        {
-          "at": "2026-12-30T13:31:50+00:00",
-          "price": 0.905
-        },
-        {
-          "at": "2026-12-30T14:30:30+00:00",
-          "price": 0.905
-        },
-        {
-          "at": "2026-12-30T15:31:33+00:00",
-          "price": 0.735
-        },
-        {
-          "at": "2026-12-30T16:30:21+00:00",
-          "price": 0.85
-        },
-        {
-          "at": "2026-12-30T17:31:51+00:00",
-          "price": 0.83
-        },
-        {
-          "at": "2026-12-30T18:30:40+00:00",
-          "price": 0.99
-        },
-        {
-          "at": "2026-12-30T19:30:33+00:00",
-          "price": 0.955
-        }
-      ]
     },
     {
       "id": "0197b2a9-94f9-4c05-9368-8f2164ecfba3",
