@@ -9,7 +9,7 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "725c03eaadd965cff80cd59370c96f7322c80c40fca8710f1bda363f38dd9c83",
+    "ledger_sha": "14990f0164528e2d02127489ac70218ace3ade2df56a5ed9642c6e49b8bad0fa",
     "entries_from_ledger": 103,
     "entries_manual": 0,
     "entries_carried": 10,
@@ -42,7 +42,7 @@
     }
   },
   "learning": {
-    "generated_at": "2026-12-31T17:31:19Z",
+    "generated_at": "2026-12-31T17:41:51Z",
     "window_days": 120,
     "closed_learnable": 51,
     "setups": [
@@ -690,7 +690,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-31T15:39:49.441492+00:00",
-        "updated_at": "2026-12-31T17:30:28.947196+00:00"
+        "updated_at": "2026-12-31T17:40:31.776476+00:00"
       },
       "symbol": "AAPL",
       "asset_class": "options",
@@ -895,7 +895,7 @@
       "research": [],
       "tags": [],
       "exit_note": "Auto-closed at the 50% of max-credit take-profit target.",
-      "timestamp": "2026-12-31T17:30:28.947150+00:00",
+      "timestamp": "2026-12-31T17:40:31.776430+00:00",
       "live": {
         "price": 0.11,
         "kind": "spread",
@@ -948,7 +948,7 @@
         "multiplier": 100,
         "sec_type": null,
         "submitted_at": "2026-12-31T14:52:06.651049+00:00",
-        "updated_at": "2026-12-31T17:30:28.947150+00:00"
+        "updated_at": "2026-12-31T17:40:31.776430+00:00"
       },
       "review": {
         "verdict": "win",
@@ -1062,7 +1062,7 @@
       "research": [],
       "tags": [],
       "exit_note": "Auto-closed at the 2x-credit loss stop.",
-      "timestamp": "2026-12-31T17:30:28.947125+00:00",
+      "timestamp": "2026-12-31T17:40:31.776406+00:00",
       "live": {
         "price": 0.405,
         "kind": "spread",
@@ -1119,7 +1119,7 @@
         "multiplier": 100,
         "sec_type": null,
         "submitted_at": "2026-12-31T14:46:36.168661+00:00",
-        "updated_at": "2026-12-31T17:30:28.947125+00:00"
+        "updated_at": "2026-12-31T17:40:31.776406+00:00"
       },
       "review": {
         "verdict": "loss",
@@ -1375,7 +1375,7 @@
       "research": [],
       "tags": [],
       "exit_note": "Auto-closed at the 2x-credit loss stop.",
-      "timestamp": "2026-12-31T17:30:28.947167+00:00",
+      "timestamp": "2026-12-31T17:40:31.776448+00:00",
       "live": {
         "price": 0.955,
         "kind": "spread",
@@ -1452,7 +1452,7 @@
         "multiplier": 100,
         "sec_type": null,
         "submitted_at": "2026-12-31T14:59:14.342190+00:00",
-        "updated_at": "2026-12-31T17:30:28.947167+00:00"
+        "updated_at": "2026-12-31T17:40:31.776448+00:00"
       },
       "review": {
         "verdict": "loss",
@@ -1899,7 +1899,7 @@
       "research": [],
       "tags": [],
       "exit_note": "Auto-closed at the 2x-credit loss stop.",
-      "timestamp": "2026-12-31T17:30:28.947181+00:00",
+      "timestamp": "2026-12-31T17:40:31.776462+00:00",
       "live": {
         "price": 0.73,
         "kind": "spread",
@@ -2068,7 +2068,7 @@
         "multiplier": 100,
         "sec_type": null,
         "submitted_at": "2026-12-31T15:01:43.205551+00:00",
-        "updated_at": "2026-12-31T17:30:28.947181+00:00"
+        "updated_at": "2026-12-31T17:40:31.776462+00:00"
       },
       "review": {
         "verdict": "loss",
