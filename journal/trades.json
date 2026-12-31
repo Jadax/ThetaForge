@@ -9,7 +9,7 @@
   "verification": {
     "generator": "scripts/sync_journal.py",
     "ledger_source": "/opt/thetaforge-bridge/data/paper_order_ledger.json",
-    "ledger_sha": "72901a3b6b610f4e5dd0c737a177bb55eeeaa9ef3d57613f7fea068a4e4c05a4",
+    "ledger_sha": "8da0c2faba9f68146cb6df45b87bc74f20f75e86ca33ba11b3050a8e9e1cbfce",
     "entries_from_ledger": 101,
     "entries_manual": 0,
     "entries_carried": 10,
@@ -42,7 +42,7 @@
     }
   },
   "learning": {
-    "generated_at": "2026-12-31T14:59:41Z",
+    "generated_at": "2026-12-31T15:02:10Z",
     "window_days": 120,
     "closed_learnable": 50,
     "setups": [
@@ -761,7 +761,7 @@
       "research": [],
       "tags": [],
       "exit_note": "Auto-closed at the 50% of max-credit take-profit target.",
-      "timestamp": "2026-12-31T14:59:38.931051+00:00",
+      "timestamp": "2026-12-31T15:01:43.215745+00:00",
       "live": {
         "price": 0.11,
         "kind": "spread",
@@ -814,7 +814,7 @@
         "multiplier": 100,
         "sec_type": null,
         "submitted_at": "2026-12-31T14:52:06.651049+00:00",
-        "updated_at": "2026-12-31T14:59:38.931051+00:00"
+        "updated_at": "2026-12-31T15:01:43.215745+00:00"
       },
       "review": {
         "verdict": "win",
@@ -928,7 +928,7 @@
       "research": [],
       "tags": [],
       "exit_note": "Auto-closed at the 2x-credit loss stop.",
-      "timestamp": "2026-12-31T14:59:38.931025+00:00",
+      "timestamp": "2026-12-31T15:01:43.215724+00:00",
       "live": {
         "price": 0.405,
         "kind": "spread",
@@ -985,7 +985,7 @@
         "multiplier": 100,
         "sec_type": null,
         "submitted_at": "2026-12-31T14:46:36.168661+00:00",
-        "updated_at": "2026-12-31T14:59:38.931025+00:00"
+        "updated_at": "2026-12-31T15:01:43.215724+00:00"
       },
       "review": {
         "verdict": "loss",
@@ -1229,7 +1229,7 @@
       "research": [],
       "tags": [],
       "exit_note": "Auto-closed at the 2x-credit loss stop.",
-      "timestamp": "2026-12-31T14:59:38.931067+00:00",
+      "timestamp": "2026-12-31T15:01:43.215761+00:00",
       "live": {
         "price": 0.955,
         "kind": "spread",
@@ -1306,7 +1306,7 @@
         "multiplier": 100,
         "sec_type": null,
         "submitted_at": "2026-12-31T14:59:14.342190+00:00",
-        "updated_at": "2026-12-31T14:59:38.931067+00:00"
+        "updated_at": "2026-12-31T15:01:43.215761+00:00"
       },
       "review": {
         "verdict": "loss",
@@ -1933,7 +1933,7 @@
         "multiplier": 100,
         "sec_type": "OPT",
         "submitted_at": "2026-12-24T15:06:18.100718+00:00",
-        "updated_at": "2026-12-24T17:59:34.506454+00:00"
+        "updated_at": "2026-12-31T15:01:43.205551+00:00"
       },
       "symbol": "SPY",
       "asset_class": "options",
