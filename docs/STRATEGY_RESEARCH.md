@@ -126,3 +126,26 @@ parameter choices are validated on history, not on 11 trades.
 4. **Benchmark against the CBOE PUT / BXM indices** — the journal already
    tracks SPY; the honest bar for a premium-selling side income is a
    defined-risk put-writing index minus costs.
+
+## 8. Synthetic backtest (v1.17.52)
+
+`agents/backtest/theta_backtest.py` + `scripts/backtest_theta.py` replay the
+sleeve over 8 years of daily SPY/QQQ/IWM with Black-Scholes synthetic chains
+(VIX-based IV, simple skew, bid/ask cost). Results are approximate, but the
+ordering is informative:
+
+- base config (35 DTE, 15Δ, 0.5%-wide, 50% TP, 2× stop): 314 trades, 57.6%
+  win, avg R −0.04, hold 9.6d
+- hold-to-expiry, no stop (35 DTE 15Δ): 223 trades, 88.8% win, avg R −0.05
+  (wins smaller, expiries larger)
+- 45 DTE 10Δ, 50% TP, no stop: 127 trades, 90.6% win, avg R −0.05
+- 45 DTE 15Δ, 1.5%-wide wing, 75% TP, 3× stop, 21-DTE exit: ~flat (avg R
+  −0.004); 15Δ 1.5% wing 50% TP 2× stop with half-spread cost: +$287 total,
+  avg R ~0.0
+- 45 DTE 25Δ is clearly worse (avg R −0.05)
+
+Takeaway: under this model there is no large edge in the current sleeve
+configuration; results cluster around break-even minus costs, so the
+volatility gate/IV rank filtering and cost control matter more than tweaking
+delta/TP. Next: validate against real historical chains (OptionsDX sample) and
+test the neutral iron-condor variant separately.

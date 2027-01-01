@@ -1,5 +1,23 @@
 # ThetaForge Changelog
 
+## v1.17.52 - 2027-01-02
+
+**Offline synthetic-chain backtester (`agents/backtest/theta_backtest.py` +
+`scripts/backtest_theta.py`) so sleeve parameters are tested on years of
+history, not on 11 live trades.**
+
+- Replays the sleeve rule on daily histories with Black-Scholes synthetic
+  chains (VIX-based or realized-vol based IV, simple skew, bid/ask costs):
+  30–45 DTE delta-targeted vertical in the trend direction, 50% take-profit,
+  2× credit stop, 21-DTE exit; exact-expiry settlement; per-trade / summary
+  stats (win rate, avg R, max drawdown, exit breakdown).
+- CLI supports a single config or a parameter grid; tested with synthetic
+  series. First 8-year sweep on SPY/QQQ/IWM shows the current config averages
+  roughly break-even-to-slightly-negative under this approximation
+  (avgR −0.04), with delta 0.25 clearly worse and wider wings / higher TP
+  variants closest to flat — recorded in `docs/STRATEGY_RESEARCH.md`.
+- Tests: `tests/test_theta_backtest.py`; suite green.
+
 ## v1.17.51 - 2027-01-01
 
 **Quality gates on the theta sleeve after the first live week (11 trades, 2
