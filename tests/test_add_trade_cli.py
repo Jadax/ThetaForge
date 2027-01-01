@@ -49,8 +49,8 @@ def _fixture():
         "as_of": "2026-08-04",
         "account_equity": 25000,
         "trades": [
-            _entry("TF-2026-001", "2026-05-01", 100),
-            _entry("TF-2026-002", "2026-06-01", -50),
+            _entry(f"TF-{date.today().year}-001", "2026-05-01", 100),
+            _entry(f"TF-{date.today().year}-002", "2026-06-01", -50),
         ],
     }
 
@@ -93,7 +93,7 @@ def test_appends_trade_recomputes_metrics_and_updates_as_of(journal_file):
     assert data["as_of"] == date.today().isoformat()
     assert len(data["trades"]) == 3
     trade = data["trades"][0]
-    assert trade["id"] == "TF-2026-003"
+    assert trade["id"] == f"TF-{date.today().year}-003"
     assert trade["status"] == "closed"
     assert trade["legs"] == [
         {"action": "SELL", "type": "PUT", "strike": 595.0,
@@ -219,12 +219,13 @@ def test_unknown_strategy_is_rejected(journal_file):
 
 
 def test_next_trade_id_handles_three_digits():
+    year = date.today().year
     trades = [
-        {"id": "TF-2026-010"},
-        {"id": "TF-2026-009"},
-        {"id": "TF-2026-100"},
+        {"id": f"TF-{year}-010"},
+        {"id": f"TF-{year}-009"},
+        {"id": f"TF-{year}-100"},
     ]
-    assert add_trade.next_trade_id(trades) == "TF-2026-101"
+    assert add_trade.next_trade_id(trades) == f"TF-{year}-101"
 
 
 def test_equity_trade_without_legs(journal_file):
