@@ -1,5 +1,21 @@
 # ThetaForge Changelog
 
+## v1.17.53 - 2027-01-02
+
+**Pre-expiry exit statistics (`simulate_exit_stats`) on the sleeve's managed
+rules; repo set back to public so journal.astraiva.app serves the trade log
+again (GitHub Pages re-enabled on `gh-pages`).**
+
+- `agents/trade_engine/payoff_math.py` — deterministic Monte Carlo over daily
+  risk-neutral GBM paths marking the structure with Black-Scholes each day
+  (half-spread on both legs): probability the 50% take-profit, 2× stop,
+  21-DTE exit or expiry fires first, expected hold days and expected P&L.
+- `agents/trade_engine/recommender.py` — every sleeve candidate (vertical and
+  iron condor) now carries a `pre_expiry` stats block for diagnostics/ranking.
+- Tests cover the new simulation (probability sum = 100%, determinism).
+- Repo visibility restored to public; GitHub Pages rebuilt from `gh-pages`
+  with CNAME `journal.astraiva.app` and the site is live again.
+
 ## v1.17.52 - 2027-01-02
 
 **Offline synthetic-chain backtester (`agents/backtest/theta_backtest.py` +

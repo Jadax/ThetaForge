@@ -62,3 +62,18 @@ def test_known_pop_zero_when_profit_impossible():
     stats = payoff_stats(legs, -50.0, spot=100.0, iv=0.10, dte=5)
     assert stats is not None
     assert stats["pop_pct"] < 1.0
+
+
+def test_simulate_exit_stats_distribution_and_determinism():
+    from agents.trade_engine.payoff_math import simulate_exit_stats
+
+    legs = _bull_put()
+    a = simulate_exit_stats(legs, 1.20, 105.0, 0.25, 35, paths=150, seed=3)
+    b = simulate_exit_stats(legs, 1.20, 105.0, 0.25, 35, paths=150, seed=3)
+    assert a == b
+    total = (a["prob_target_pct"] + a["prob_stop_pct"] +
+             a["prob_time_pct"] + a["prob_expiry_pct"])
+    assert total == pytest.approx(100.0, abs=1e-6)
+    assert 0.0 <= a["expected_hold_days"] <= 35.0
+    assert a["prob_target_pct"] > 0.0
+    assert isinstance(a["expected_pnl"], float)

@@ -26,7 +26,7 @@ from agents.trade_engine.models import (
     StrategyType, RiskTolerance, MarketRegime
 )
 from agents.trade_engine.roi_calculator import ROICalculator
-from agents.trade_engine.payoff_math import payoff_stats
+from agents.trade_engine.payoff_math import payoff_stats, simulate_exit_stats
 from agents.trade_engine.analytics import OptionsAnalytics
 from agents.trade_engine.strategy_scorer import StrategyScorer
 from agents.trade_engine.theoretical_edge import estimate_structure_value
@@ -947,6 +947,10 @@ class TradeRecommender:
         if best is None:
             return []
         _, short_leg, long_leg, expiry, dte, strike, long_strike, width_actual, credit, capital, roi = best
+        legs = [{**short_leg, "action": "SELL"}, {**long_leg, "action": "BUY"}]
+        pre_expiry = simulate_exit_stats(
+            legs, credit, stock_price, float(nvrp.get("iv", 0.20) or 0.20), dte,
+        )
         score = cls().scorer.score_strategy(
             StrategyType.BEAR_CALL_CREDIT if ctype == "CALL" else StrategyType.BULL_PUT_CREDIT,
             cls()._strategy_market_context(nvrp, tech),
@@ -974,7 +978,8 @@ class TradeRecommender:
             "roi": roi,
             "score": score,
             "nvrp": nvrp,
-            "legs": [{**short_leg, "action": "SELL"}, {**long_leg, "action": "BUY"}],
+            "pre_expiry": pre_expiry,
+            "legs": legs,
         }]
 
     @classmethod
@@ -1134,12 +1139,11 @@ class TradeRecommender:
             "roi": roi,
             "score": score,
             "nvrp": nvrp,
-            "legs": [
-                {**put_long, "action": "BUY"},
-                {**put_short, "action": "SELL"},
-                {**call_short, "action": "SELL"},
-                {**call_long, "action": "BUY"},
-            ],
+            "pre_expiry": simulate_exit_stats(
+                condor_legs, total_credit, stock_price,
+                float(nvrp.get("iv", 0.20) or 0.20), dte,
+            ),
+            "legs": condor_legs,
         }]
 
     @classmethod

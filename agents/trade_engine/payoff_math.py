@@ -149,3 +149,104 @@ def payoff_stats(
         "max_loss": min(values),
         "breakevens": breakevens,
     }
+
+
+def _bs_price(spot: float, strike: float, years: float, iv: float, kind: str) -> float:
+    if years <= 0 or iv <= 0:
+        return max(spot - strike, 0.0) if kind == "call" else max(strike - spot, 0.0)
+    vol = iv * math.sqrt(years)
+    d1 = (math.log(spot / strike) + 0.5 * iv * iv * years) / vol
+    d2 = d1 - vol
+    if kind == "call":
+        return spot * _ncdf(d1) - strike * _ncdf(d2)
+    return strike * _ncdf(-d2) - spot * _ncdf(-d1)
+
+
+def simulate_exit_stats(
+    legs: Sequence[Dict[str, Any]],
+    net_credit: float,
+    spot: float,
+    iv: float,
+    dte: float,
+    *,
+    tp_pct: float = 0.50,
+    stop_mult: Optional[float] = 2.0,
+    exit_dte_min: int = 21,
+    paths: int = 400,
+    seed: int = 7,
+    half_spread_pct: float = 0.02,
+    skew: float = 0.0,
+    multiplier: float = _MULTIPLIER,
+) -> Optional[Dict[str, Any]]:
+    """Monte Carlo pre-expiry outcome stats for a managed spread.
+
+    Simulates risk-neutral GBM paths day by day, marks the structure with
+    Black-Scholes each day (paying half-spread on both legs to close), and
+    records whether the 50%-profit target, stop, time exit or expiry fires
+    first. Deterministic for a fixed seed. Approximate — handy for comparing
+    exit rules, not a promise of live fill behaviour.
+    """
+    import random
+
+    spot, iv, dte = float(spot or 0.0), float(iv or 0.0), max(float(dte or 0.0), 0.0)
+    if spot <= 0 or iv <= 0 or dte <= 0 or not legs or paths <= 0:
+        return None
+    credit = float(net_credit)
+    if credit <= 0:
+        return None
+    n_days = max(int(round(dte)), 1)
+    rng = random.Random(seed)
+    dt = 1.0 / 365.0
+    drift = -0.5 * iv * iv * dt
+    vol_step = iv * math.sqrt(dt)
+    counts = {"take_profit": 0, "stop": 0, "time_exit": 0, "expiry": 0}
+    total_pnl = 0.0
+    total_days = 0.0
+    for _ in range(paths):
+        s = spot
+        outcome = None
+        pnl_per = 0.0
+        for day in range(1, n_days + 1):
+            s *= math.exp(drift + vol_step * rng.gauss(0.0, 1.0))
+            days_left = n_days - day
+            if days_left <= 0:
+                intrinsic = expiry_pnl(legs, credit, s, multiplier=1.0) or 0.0
+                pnl_per = intrinsic  # already includes net credit per share
+                outcome = "expiry"
+                break
+            years = days_left / 365.0
+            close_val = 0.0
+            for leg in legs:
+                kind = _kind(leg)
+                if kind is None:
+                    return None
+                strike = float(leg.get("strike") or 0.0)
+                leg_iv = iv * (1.0 - skew * math.log(strike / s) / max(math.sqrt(years), 0.1)) if skew else iv
+                px = _bs_price(s, strike, years, max(leg_iv, 0.03), kind)
+                if str(leg.get("action") or "BUY").upper() == "SELL":
+                    close_val += px * (1.0 + half_spread_pct)
+                else:
+                    close_val -= px * (1.0 - half_spread_pct)
+            pnl_per = credit - close_val
+            if pnl_per >= tp_pct * credit:
+                outcome = "take_profit"
+                break
+            if stop_mult is not None and pnl_per <= -stop_mult * credit:
+                outcome = "stop"
+                break
+            if days_left <= exit_dte_min:
+                outcome = "time_exit"
+                break
+        if outcome is None:
+            outcome = "expiry"
+        counts[outcome] += 1
+        total_pnl += pnl_per * multiplier
+        total_days += day
+    return {
+        "prob_target_pct": 100.0 * counts["take_profit"] / paths,
+        "prob_stop_pct": 100.0 * counts["stop"] / paths,
+        "prob_time_pct": 100.0 * counts["time_exit"] / paths,
+        "prob_expiry_pct": 100.0 * counts["expiry"] / paths,
+        "expected_hold_days": total_days / paths,
+        "expected_pnl": total_pnl / paths,
+    }
