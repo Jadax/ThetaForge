@@ -72,7 +72,44 @@ ThetaDesk SPX 20-year study (2026); `ldt9/PyOptionTrader` (GitHub, MIT).
   manager rules (50% take-profit, 2×-credit stop, 21-DTE gamma exit).
 - Research brief + sources recorded here (this file).
 
-## 4. Gaps to close next (in priority order)
+## 5. GitHub / open-source review (Jan 2027)
+
+Reviewed via subagents: `rgaveiga/optionlab`, `JonahLeggett/ML_Algo_Options_Trading`,
+`yllvar/option-trading-fundamental`, `asimcreative/options-learning-skills`,
+`goldspanlabs/optopsy`, `quantconnect/lean`, `marketcalls/openalgo`,
+`merovinh/best-of-algorithmic-trading`, KDnuggets list, and the options-trading
+/ options-strategies / options-pricing / option-chain / options-greeks /
+quant-trading-framework / algorithmic-trading-platform topics.
+
+- **Adopted (v1.17.51):** OptionLab-style exact expiry payoff math
+  (`agents/trade_engine/payoff_math.py`, independent reimplementation — OptionLab
+  is GPL-3.0): piecewise-linear P&L, exact break-evens, analytic risk-neutral
+  PoP, expected P&L. Wired into the theta sleeve as a PoP ≥ 55% gate alongside
+  the IV-rank / IV>HV / VIX gate.
+- **Worth doing next:** (1) pre-expiry BS valuation + probability of hitting
+  the 50% profit target / 2× stop (OptionLab `profit.py` behaviour);
+  (2) synthetic-chain offline backtester (BS + VIX + skew, Optopsy-style
+  simulator with TP/SL/max-hold exits and Sharpe/CVaR metrics);
+  (3) IV surface with OTM convention and parity forward (OpenAlgo/OIPD idea);
+  (4) GEX healing: nearest-expiry only, T floored at 1 business day, gamma
+  flip from a spot grid (Gex-Multi); (5) trade-risk checklist from
+  options-learning-skills (fees, bid/ask round-trip, assignment exposure).
+- **Ignored:** LEAN (C#/cloud-heavy), OpenAlgo (Indian brokers/AGPL), Optopsy
+  code (AGPL — ideas only), binary/pocketoption and crypto-bot topic repos,
+  ML-direction classifier from `ML_Algo_Options_Trading` (student project,
+  no tradeable evidence).
+
+## 6. Live calibration from Dec 23–31 fills
+
+The first live week of the sleeve produced 11 entries: the winners (TLT +$5,
+IWM +$7) entered at IVR 41–100; the losers (SPY −$44, QQQ −$36, AMZN −$70,
+GLD −$41/−$76, and open losers) entered at IVR 0–21 with no IV>HV check.
+The sleeve was bypassing the volatility gate and scoring completely; v1.17.51
+adds the IV-rank ≥30 / IV>HV / VIX≤30 gate, exact-PoP ≥55, and caps concurrent
+option positions at 6. Next: wire pre-expiry EV and build the backtester so
+parameter choices are validated on history, not on 11 trades.
+
+## 7. Gaps to close next
 
 1. **Offline validation harness**: run the credit-spread rules on historical
    chains (OptionsDX sample or vendor-free proxies via Black-Scholes + VIX)

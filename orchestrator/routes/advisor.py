@@ -1352,6 +1352,7 @@ async def get_recommendations(request: AdvisoryRequest):
                 "iv": snapshot["trade_iv"],
                 "hv_20": snapshot["hv_20"],
                 "iv_rank": snapshot_rank,
+                "vix": snapshot.get("vix"),
                 "dte": 30,
             }
             if snapshot_flow_iv_pct:

@@ -653,7 +653,8 @@ THETA_SWEEP_SYMBOLS = [
 ]
 # Cap total concurrent option positions across the sweep (all strategies) so
 # the expanded universe cannot stack unbounded 2%-risk trades on a $25k book.
-THETA_MAX_OPEN_POSITIONS = int(os.getenv("THETA_MAX_OPEN_POSITIONS", "10"))
+# Research sizing: 4-6 concurrent defined-risk spreads (<= ~12% total risk).
+THETA_MAX_OPEN_POSITIONS = int(os.getenv("THETA_MAX_OPEN_POSITIONS", "6"))
 THETA_SWEEP_INTERVAL_SECONDS = float(os.getenv("THETA_SWEEP_INTERVAL_SECONDS", "1800"))
 _THETA_SWEEP_LAST: dict[str, float] = {}
 

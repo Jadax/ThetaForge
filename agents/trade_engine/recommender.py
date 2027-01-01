@@ -26,6 +26,7 @@ from agents.trade_engine.models import (
     StrategyType, RiskTolerance, MarketRegime
 )
 from agents.trade_engine.roi_calculator import ROICalculator
+from agents.trade_engine.payoff_math import payoff_stats
 from agents.trade_engine.analytics import OptionsAnalytics
 from agents.trade_engine.strategy_scorer import StrategyScorer
 from agents.trade_engine.theoretical_edge import estimate_structure_value
@@ -845,6 +846,13 @@ class TradeRecommender:
         import datetime as _dt
         if not chain or stock_price <= 0:
             return []
+        # The sleeve must obey the same evidence-based volatility gate as the
+        # scored path: no new short premium when IV rank < 30, IV <= 20d
+        # realized vol (no variance risk premium), or VIX > 30. The Dec 23-31
+        # live fills that lost money all entered with IVR 0-21; the winners
+        # entered at IVR 41 and 100.
+        if cls._volatility_gate_failure("bull_put", nvrp or {}) is not None:
+            return []
         trend = str(tech.get("trend") or "").lower()
         if trend == "bearish":
             ctype, roi_side = "CALL", "call"
@@ -923,6 +931,15 @@ class TradeRecommender:
                 strike, long_strike, credit, dte, stock_price, roi_side,
                 float(nvrp.get("iv", 0.20) or 0.20),
             )
+            # Exact expiry probability of profit (payoff_math, OptionLab-style
+            # analytic integration) must clear the same 55% quality floor the
+            # scored path uses on its expiry POP.
+            stats = payoff_stats(
+                [{**opt, "action": "SELL"}, {**long_leg, "action": "BUY"}],
+                credit, stock_price, float(nvrp.get("iv", 0.20) or 0.20), dte,
+            )
+            if not stats or stats["pop_pct"] < MIN_PROBABILITY_OF_PROFIT:
+                continue
             quality = credit / actual_width
             key = (quality, -abs(d - 15.0) if isinstance(delta, (int, float)) else 0)
             if best is None or key > best[0]:
@@ -1060,6 +1077,18 @@ class TradeRecommender:
             if max_loss <= 0:
                 continue
             if risk_per_trade and max_loss > float(risk_per_trade):
+                continue
+            condor_legs = [
+                {**put_long, "action": "BUY"},
+                {**put_short, "action": "SELL"},
+                {**call_short, "action": "SELL"},
+                {**call_long, "action": "BUY"},
+            ]
+            stats = payoff_stats(
+                condor_legs, total_credit, stock_price,
+                float(nvrp.get("iv", 0.20) or 0.20), dte,
+            )
+            if not stats or stats["pop_pct"] < MIN_PROBABILITY_OF_PROFIT:
                 continue
             key = (total_credit / wing, -abs(_delta_pct(put_short) - 15.0))
             if best is None or key > best[0]:

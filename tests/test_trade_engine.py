@@ -1396,3 +1396,23 @@ def test_theta_sleeve_skips_expiry_spanning_earnings():
     nvrp = {"iv": 0.25, "hv_20": 0.20, "iv_rank": 50, "vix": 20, "trend": "bearish"}
     assert rec._theta_sleeve_candidates("AAPL", 100.0, chain, nvrp, {"trend": "bearish", "days_to_earnings": 5}) == []
     assert len(rec._theta_sleeve_candidates("AAPL", 100.0, chain, nvrp, {"trend": "bearish", "days_to_earnings": 40})) == 1
+
+
+def test_theta_sleeve_respects_variance_risk_premium_gate():
+    """Low IV rank or IV <= HV means no variance risk premium: sleeve stands down."""
+    import datetime as dt
+    rec = TradeRecommender()
+    expiry = (dt.date.today() + dt.timedelta(days=35)).isoformat()
+    chain = [
+        {"symbol": "SPY", "expiry": expiry, "strike": 105.0, "type": "CALL", "bid": 0.60, "ask": 0.65,
+         "delta": 0.15, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+        {"symbol": "SPY", "expiry": expiry, "strike": 106.0, "type": "CALL", "bid": 0.20, "ask": 0.25,
+         "delta": 0.10, "open_interest": 400, "volume": 50, "implied_volatility": 0.25},
+    ]
+    tech = {"trend": "bearish"}
+    low_rank = {"iv": 0.25, "hv_20": 0.20, "iv_rank": 12, "vix": 16, "trend": "bearish"}
+    assert rec._theta_sleeve_candidates("SPY", 100.0, chain, low_rank, tech, 500.0) == []
+    iv_below_hv = {"iv": 0.18, "hv_20": 0.20, "iv_rank": 60, "vix": 16, "trend": "bearish"}
+    assert rec._theta_sleeve_candidates("SPY", 100.0, chain, iv_below_hv, tech, 500.0) == []
+    good = {"iv": 0.25, "hv_20": 0.20, "iv_rank": 60, "vix": 16, "trend": "bearish"}
+    assert len(rec._theta_sleeve_candidates("SPY", 100.0, chain, good, tech, 500.0)) == 1

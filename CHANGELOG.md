@@ -1,5 +1,31 @@
 # ThetaForge Changelog
 
+## v1.17.51 - 2027-01-01
+
+**Quality gates on the theta sleeve after the first live week (11 trades, 2
+wins / 5 stopped losses): the losers were entered at IV rank 0–21 while the
+two winners entered at IVR 41 and 100 — the sleeve was bypassing the
+volatility gate entirely.**
+
+- `agents/trade_engine/recommender.py` — sleeve now obeys
+  `_volatility_gate_failure`: IV rank ≥ 30, IV > 20-day realized vol, VIX ≤ 30
+  (same evidence-based variance-risk-premium gate as the scored path), and an
+  exact-expiry PoP floor of 55% using the new payoff math.
+- `agents/trade_engine/payoff_math.py` — independent reimplementation of
+  OptionLab-style expiry payoff analysis: piecewise-linear expiry P&L, exact
+  break-evens, and analytic risk-neutral (lognormal) probability of profit,
+  expected P&L, conditional profit/loss and max profit/loss. No GPL code
+  vendored (OptionLab is GPL-3.0; formulas reimplemented).
+- `orchestrator/routes/advisor.py` — `/recommend` passes `vix` with each
+  symbol's volatility context so the sleeve can enforce the VIX ceiling.
+- `deployment/vm_auto_executor.py` — concurrent option-position cap lowered
+  from 10 to 6 (research sizing: 4–6 spreads, ~12% total risk max).
+- Research notes: GitHub review of OptionLab, Optopsy, LEAN, OpenAlgo, OIPD,
+  Gex-Multi, options-learning-skills and related topic repos recorded here and
+  in `docs/STRATEGY_RESEARCH.md`; next step is adopting OptionLab-style
+  pre-expiry EV/probability-of-touch and an offline synthetic-chain backtester.
+- Tests: `tests/test_payoff_math.py` + sleeve vol/PoP gate tests; suite green.
+
 ## v1.17.50 - 2026-12-29
 
 **Broader strategy coverage: neutral-trend iron condors and single stocks with
